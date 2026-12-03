@@ -1,6 +1,7 @@
 ﻿Imports System.IO
 Public Class FormHarpa
     Private Player As PlayerTela 'áudio do hino (voz/playback), tocado pelo operador
+    Private PosicaoPronta As Boolean 'False enquanto a tela carrega (os eventos não podem gravar nada)
     Dim PastaAudios As String = LocalSystem & "\ProjectionManager\AUDIOS\Harpa"
     Dim EE As Integer 'Encremento de estrofe
     Private Sub FormHarpa_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -13,6 +14,8 @@ Public Class FormHarpa
         trkZoom.Value = Val
         ZoomHarpa = Val
         Player = New PlayerTela(webAudio)
+        If My.Settings.HarpaPosicaoTexto = "Topo" Then rbTopo.Checked = True Else rbCentro.Checked = True
+        PosicaoPronta = True
         If lstHinos.DisplayMember = "" Then
             ConectarHarpa()
             CarregarHarpa()
@@ -152,6 +155,14 @@ Public Class FormHarpa
         Harpa = False
         If rbLigado.Checked = True Then Harpa = True
         AtualizaApresentacao()
+    End Sub
+
+    'Posição da estrofe no telão: Topo ou Centro (fica salva para as próximas vezes)
+    Private Sub rbPosicao_CheckedChanged(sender As Object, e As EventArgs) Handles rbTopo.CheckedChanged, rbCentro.CheckedChanged
+        If Not PosicaoPronta OrElse Not DirectCast(sender, RadioButton).Checked Then Exit Sub
+        My.Settings.HarpaPosicaoTexto = If(rbTopo.Checked, "Topo", "Centro")
+        My.Settings.Save()
+        If Harpa Then AtualizaApresentacao()
     End Sub
 
     Private Sub trkZoom_Scroll(sender As Object, e As EventArgs) Handles trkZoom.Scroll

@@ -158,6 +158,18 @@ Namespace My
                 Me("BibliaTempoTroca") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Centro")>  _
+        Public Property HarpaPosicaoTexto() As String
+            Get
+                Return CType(Me("HarpaPosicaoTexto"),String)
+            End Get
+            Set
+                Me("HarpaPosicaoTexto") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

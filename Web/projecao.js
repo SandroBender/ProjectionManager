@@ -86,7 +86,8 @@ function aplicarHarpa(h) {
   if (h && h.texto) {
     const t = $('#harpaTexto');
     t.textContent = h.texto;
-    t.style.fontSize = tamanhoQueCabe(h.texto, h.fonte || 54, 0.92) + 'pt';
+    el.classList.toggle('topo', h.posicao === 'topo');
+    t.style.fontSize = tamanhoQueCabe(h.texto, h.fonte || 54, h.posicao === 'topo' ? 0.9 : 0.92) + 'pt';
   }
   mostrar(el, h && h.texto);
 }
