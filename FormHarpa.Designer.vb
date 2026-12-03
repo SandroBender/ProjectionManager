@@ -30,8 +30,7 @@ Partial Class FormHarpa
         Me.rbLigado = New System.Windows.Forms.RadioButton()
         Me.pnlPosicaoTexto = New System.Windows.Forms.Panel()
         Me.lblPosicaoTexto = New System.Windows.Forms.Label()
-        Me.rbTopo = New System.Windows.Forms.RadioButton()
-        Me.rbCentro = New System.Windows.Forms.RadioButton()
+        Me.cboPosicaoTexto = New System.Windows.Forms.ComboBox()
         Me.rbDesligado = New System.Windows.Forms.RadioButton()
         Me.chkAdicionarTitulo = New System.Windows.Forms.CheckBox()
         Me.rtbEstrofe = New System.Windows.Forms.RichTextBox()
@@ -137,42 +136,32 @@ Partial Class FormHarpa
         '
         Me.pnlPosicaoTexto.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPosicaoTexto.BackColor = System.Drawing.Color.Transparent
-        Me.pnlPosicaoTexto.Controls.Add(Me.rbCentro)
-        Me.pnlPosicaoTexto.Controls.Add(Me.rbTopo)
+        Me.pnlPosicaoTexto.Controls.Add(Me.cboPosicaoTexto)
         Me.pnlPosicaoTexto.Controls.Add(Me.lblPosicaoTexto)
-        Me.pnlPosicaoTexto.Location = New System.Drawing.Point(236, 12)
+        Me.pnlPosicaoTexto.Location = New System.Drawing.Point(289, 12)
         Me.pnlPosicaoTexto.Name = "pnlPosicaoTexto"
-        Me.pnlPosicaoTexto.Size = New System.Drawing.Size(140, 46)
+        Me.pnlPosicaoTexto.Size = New System.Drawing.Size(86, 44)
         Me.pnlPosicaoTexto.TabIndex = 50
         '
         'lblPosicaoTexto
         '
         Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPosicaoTexto.Location = New System.Drawing.Point(2, 2)
+        Me.lblPosicaoTexto.Location = New System.Drawing.Point(0, 2)
         Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
-        Me.lblPosicaoTexto.Size = New System.Drawing.Size(136, 15)
+        Me.lblPosicaoTexto.Size = New System.Drawing.Size(86, 15)
         Me.lblPosicaoTexto.TabIndex = 0
         Me.lblPosicaoTexto.Text = "Texto na tela:"
         '
-        'rbTopo
+        'cboPosicaoTexto
         '
-        Me.rbTopo.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbTopo.Location = New System.Drawing.Point(4, 20)
-        Me.rbTopo.Name = "rbTopo"
-        Me.rbTopo.Size = New System.Drawing.Size(58, 22)
-        Me.rbTopo.TabIndex = 1
-        Me.rbTopo.Text = "Topo"
-        Me.rbTopo.UseVisualStyleBackColor = False
-        '
-        'rbCentro
-        '
-        Me.rbCentro.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbCentro.Location = New System.Drawing.Point(66, 20)
-        Me.rbCentro.Name = "rbCentro"
-        Me.rbCentro.Size = New System.Drawing.Size(70, 22)
-        Me.rbCentro.TabIndex = 2
-        Me.rbCentro.Text = "Centro"
-        Me.rbCentro.UseVisualStyleBackColor = False
+        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPosicaoTexto.FormattingEnabled = True
+        Me.cboPosicaoTexto.Items.AddRange(New Object() {"Topo", "Centro"})
+        Me.cboPosicaoTexto.Location = New System.Drawing.Point(2, 19)
+        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
+        Me.cboPosicaoTexto.Size = New System.Drawing.Size(80, 21)
+        Me.cboPosicaoTexto.TabIndex = 1
         '
         'rbLigado
         '
@@ -627,8 +616,7 @@ Partial Class FormHarpa
     Friend WithEvents rbLigado As RadioButton
     Friend WithEvents pnlPosicaoTexto As Panel
     Friend WithEvents lblPosicaoTexto As Label
-    Friend WithEvents rbTopo As RadioButton
-    Friend WithEvents rbCentro As RadioButton
+    Friend WithEvents cboPosicaoTexto As ComboBox
     Friend WithEvents rbDesligado As RadioButton
     Friend WithEvents chkAdicionarTitulo As CheckBox
     Friend WithEvents rtbEstrofe As RichTextBox

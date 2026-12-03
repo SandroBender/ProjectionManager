@@ -14,7 +14,7 @@ Public Class FormHarpa
         trkZoom.Value = Val
         ZoomHarpa = Val
         Player = New PlayerTela(webAudio)
-        If My.Settings.HarpaPosicaoTexto = "Topo" Then rbTopo.Checked = True Else rbCentro.Checked = True
+        cboPosicaoTexto.SelectedItem = If(My.Settings.HarpaPosicaoTexto = "Topo", "Topo", "Centro")
         PosicaoPronta = True
         If lstHinos.DisplayMember = "" Then
             ConectarHarpa()
@@ -158,9 +158,9 @@ Public Class FormHarpa
     End Sub
 
     'Posição da estrofe no telão: Topo ou Centro (fica salva para as próximas vezes)
-    Private Sub rbPosicao_CheckedChanged(sender As Object, e As EventArgs) Handles rbTopo.CheckedChanged, rbCentro.CheckedChanged
-        If Not PosicaoPronta OrElse Not DirectCast(sender, RadioButton).Checked Then Exit Sub
-        My.Settings.HarpaPosicaoTexto = If(rbTopo.Checked, "Topo", "Centro")
+    Private Sub cboPosicaoTexto_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboPosicaoTexto.SelectedIndexChanged
+        If Not PosicaoPronta Then Exit Sub
+        My.Settings.HarpaPosicaoTexto = cboPosicaoTexto.Text
         My.Settings.Save()
         If Harpa Then AtualizaApresentacao()
     End Sub
