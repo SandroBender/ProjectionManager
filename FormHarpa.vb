@@ -137,18 +137,32 @@ Public Class FormHarpa
         I = lstHinos.SelectedIndex
         IE = IE + EE
         If IE > 0 And IE <= TE Then
-            If chkAdicionarTitulo.Checked = True Then
-                rtbEstrofe.Text = StrConv(RegHarpa.Rows(I).Item(IE + 1), vbUpperCase)
-                TextoHarpa = vbTab & StrConv(ListaHarpa.Rows(I).Item(1), vbUpperCase) & vbLf & vbLf & rtbEstrofe.Text
-            Else
-                rtbEstrofe.Text = StrConv(RegHarpa.Rows(I).Item(IE + 1), vbUpperCase)
-                TextoHarpa = StrConv(RegHarpa.Rows(I).Item(IE + 1), vbUpperCase)
-            End If
+            MontarEstrofe(I, IE)
             lblEstrofeAtual.Text = IE
-            rtbEstrofe.SelectAll()
-            rtbEstrofe.SelectionAlignment = HorizontalAlignment.Center
-            rtbEstrofe.DeselectAll()
         End If
+    End Sub
+
+    'Texto da estrofe IE do hino I (com o título em cima, se "Adicionar Título" estiver marcado)
+    Private Sub MontarEstrofe(I As Integer, IE As Integer)
+        rtbEstrofe.Text = StrConv(RegHarpa.Rows(I).Item(IE + 1), vbUpperCase)
+        If chkAdicionarTitulo.Checked = True Then
+            TextoHarpa = vbTab & StrConv(ListaHarpa.Rows(I).Item(1), vbUpperCase) & vbLf & vbLf & rtbEstrofe.Text
+        Else
+            TextoHarpa = rtbEstrofe.Text
+        End If
+        rtbEstrofe.SelectAll()
+        rtbEstrofe.SelectionAlignment = HorizontalAlignment.Center
+        rtbEstrofe.DeselectAll()
+    End Sub
+
+    'Marcar/desmarcar o título vale na hora para a estrofe que está na tela
+    Private Sub chkAdicionarTitulo_CheckedChanged(sender As Object, e As EventArgs) Handles chkAdicionarTitulo.CheckedChanged
+        Dim I As Integer = lstHinos.SelectedIndex
+        Dim IE As Integer
+        If I < 0 OrElse RegHarpa Is Nothing OrElse I >= RegHarpa.Rows.Count Then Exit Sub
+        If Not Integer.TryParse(lblEstrofeAtual.Text, IE) OrElse IE < 1 Then Exit Sub 'só o título do hino na tela: nada a mudar
+        MontarEstrofe(I, IE)
+        Transferir()
     End Sub
     Private Sub Transferir()
         Dim I As Integer = lstHinos.SelectedIndex
