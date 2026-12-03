@@ -212,7 +212,7 @@ Public Module Projecao
             Aviso = If(EhAudio(Midia), "♪ ÁUDIO: ", "▶ VÍDEO: ") & NomeMidia(Midia)
         End If
         If PaginaInternetAtiva() Then Aviso = "INTERNET EM EXIBIÇÃO"
-        E("harpa") = If(Harpa AndAlso Not String.IsNullOrEmpty(TextoHarpa), New Dictionary(Of String, Object) From {{"texto", TextoHarpa}, {"fonte", ZoomHarpa}}, Nothing)
+        E("harpa") = If(Harpa AndAlso Not String.IsNullOrEmpty(TextoHarpa), New Dictionary(Of String, Object) From {{"texto", TextoHarpa}, {"fonte", ZoomHarpa}, {"posicao", If(My.Settings.HarpaPosicaoTexto = "Topo", "topo", "centro")}}, Nothing)
         E("biblia") = If(Biblia, DadosBiblia(), Nothing)
         E("aviso") = Aviso
         Return Json.Serialize(E)

@@ -28,6 +28,9 @@ Partial Class FormHarpa
         Me.trkZoom = New System.Windows.Forms.TrackBar()
         Me.lblZoom = New System.Windows.Forms.Label()
         Me.rbLigado = New System.Windows.Forms.RadioButton()
+        Me.pnlPosicaoTexto = New System.Windows.Forms.Panel()
+        Me.lblPosicaoTexto = New System.Windows.Forms.Label()
+        Me.cboPosicaoTexto = New System.Windows.Forms.ComboBox()
         Me.rbDesligado = New System.Windows.Forms.RadioButton()
         Me.chkAdicionarTitulo = New System.Windows.Forms.CheckBox()
         Me.rtbEstrofe = New System.Windows.Forms.RichTextBox()
@@ -57,6 +60,7 @@ Partial Class FormHarpa
         Me.lblArquivoAudio = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.lblPastaAudio = New System.Windows.Forms.Label()
+        Me.pnlPosicaoTexto.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -81,6 +85,7 @@ Partial Class FormHarpa
         Me.GroupBox1.Controls.Add(Me.trkZoom)
         Me.GroupBox1.Controls.Add(Me.lblZoom)
         Me.GroupBox1.Controls.Add(Me.rbLigado)
+        Me.GroupBox1.Controls.Add(Me.pnlPosicaoTexto)
         Me.GroupBox1.Controls.Add(Me.rbDesligado)
         Me.GroupBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.Location = New System.Drawing.Point(3, 3)
@@ -126,6 +131,37 @@ Partial Class FormHarpa
         Me.lblZoom.TabIndex = 43
         Me.lblZoom.Text = "58"
         Me.lblZoom.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'pnlPosicaoTexto
+        '
+        Me.pnlPosicaoTexto.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPosicaoTexto.BackColor = System.Drawing.Color.Transparent
+        Me.pnlPosicaoTexto.Controls.Add(Me.cboPosicaoTexto)
+        Me.pnlPosicaoTexto.Controls.Add(Me.lblPosicaoTexto)
+        Me.pnlPosicaoTexto.Location = New System.Drawing.Point(289, 12)
+        Me.pnlPosicaoTexto.Name = "pnlPosicaoTexto"
+        Me.pnlPosicaoTexto.Size = New System.Drawing.Size(86, 44)
+        Me.pnlPosicaoTexto.TabIndex = 50
+        '
+        'lblPosicaoTexto
+        '
+        Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPosicaoTexto.Location = New System.Drawing.Point(0, 2)
+        Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
+        Me.lblPosicaoTexto.Size = New System.Drawing.Size(86, 15)
+        Me.lblPosicaoTexto.TabIndex = 0
+        Me.lblPosicaoTexto.Text = "Texto na tela:"
+        '
+        'cboPosicaoTexto
+        '
+        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPosicaoTexto.FormattingEnabled = True
+        Me.cboPosicaoTexto.Items.AddRange(New Object() {"Topo", "Centro"})
+        Me.cboPosicaoTexto.Location = New System.Drawing.Point(2, 19)
+        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
+        Me.cboPosicaoTexto.Size = New System.Drawing.Size(80, 21)
+        Me.cboPosicaoTexto.TabIndex = 1
         '
         'rbLigado
         '
@@ -555,6 +591,7 @@ Partial Class FormHarpa
         Me.Controls.Add(Me.SplitContainer1)
         Me.Name = "FormHarpa"
         Me.Text = "Form Harpa"
+        Me.pnlPosicaoTexto.ResumeLayout(False)
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).EndInit()
@@ -577,6 +614,9 @@ Partial Class FormHarpa
 
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents rbLigado As RadioButton
+    Friend WithEvents pnlPosicaoTexto As Panel
+    Friend WithEvents lblPosicaoTexto As Label
+    Friend WithEvents cboPosicaoTexto As ComboBox
     Friend WithEvents rbDesligado As RadioButton
     Friend WithEvents chkAdicionarTitulo As CheckBox
     Friend WithEvents rtbEstrofe As RichTextBox
