@@ -31,7 +31,17 @@ Public Module Projecao
     End Function
 
     'Chamado por Navegador.IniciarNavegador para cada navegador novo
+    'A liberação precisa existir ANTES de a página abrir: uma página já carregada não enxerga
+    'um disco liberado depois (o vídeo falhava no telão e tocava no player da tela).
+    'Por isso todos os discos prontos do computador são liberados ao iniciar cada navegador.
     Public Sub MapearDiscos(Nav As CoreWebView2)
+        For Each Disco As DriveInfo In DriveInfo.GetDrives()
+            Try
+                If Disco.IsReady AndAlso Disco.Name.Length >= 2 AndAlso Disco.Name(1) = ":"c Then DiscosMapeados.Add(Char.ToUpperInvariant(Disco.Name(0)))
+            Catch
+                'disco que não responde (leitor vazio, rede caída): ignora
+            End Try
+        Next
         For Each Letra As Char In DiscosMapeados
             Nav.SetVirtualHostNameToFolderMapping(HostDisco(Letra), Letra & ":\", CoreWebView2HostResourceAccessKind.Allow)
         Next
@@ -53,10 +63,11 @@ Public Module Projecao
         End Try
         If Completo.Length < 3 OrElse Completo(1) <> ":"c Then Return "" 'pasta de rede (\\servidor): copie o arquivo para o computador
         Dim Letra As Char = Char.ToUpperInvariant(Completo(0))
-        If DiscosMapeados.Add(Letra) Then 'disco novo: libera em todos os navegadores já abertos
+        If DiscosMapeados.Add(Letra) Then 'disco novo (ex.: pen drive conectado com o programa aberto)
             For Each Nav As CoreWebView2 In NavegadoresProntos()
                 Nav.SetVirtualHostNameToFolderMapping(HostDisco(Letra), Letra & ":\", CoreWebView2HostResourceAccessKind.Allow)
             Next
+            RecarregarPaginas() 'projeção, prévia e players reabrem já enxergando o disco novo
         End If
         Return "https://" & HostDisco(Letra) & "/" & String.Join("/", Completo.Substring(3).Split("\"c).Select(Function(p) Uri.EscapeDataString(p)))
     End Function
@@ -106,6 +117,14 @@ Public Module Projecao
                "Dica: o Clipchamp (do Windows) ou o VLC fazem a conversão.", vbExclamation, "Formato não suportado")
     End Sub
 
+    'Formato compatível, mas o arquivo não abriu na projeção
+    Public Sub AvisarFalha(Endereco As String)
+        If Not JaAvisados.Add("falha|" & Endereco) Then Exit Sub
+        MsgBox("Não foi possível abrir """ & NomeMidia(Endereco) & """ na projeção." & vbCrLf & vbCrLf &
+               "Verifique se o arquivo ainda existe nessa pasta e se não está só na nuvem (OneDrive: clique com o botão direito " &
+               "no arquivo e escolha ""Sempre manter neste dispositivo"").", vbExclamation, "Vídeo/Áudio")
+    End Sub
+
     '---- o retrato do que deve aparecer ----
     Public Function EstadoProjecao() As String
         Dim E As New Dictionary(Of String, Object) From {{"ativo", True}}
@@ -147,7 +166,7 @@ Public Module Projecao
             Dim M = Json.Deserialize(Of Dictionary(Of String, Object))(e.WebMessageAsJson)
             If M IsNot Nothing AndAlso M.ContainsKey("acao") AndAlso M("acao").ToString() = "midiaErro" Then
                 Dim Url As String = If(M.ContainsKey("url") AndAlso M("url") IsNot Nothing, M("url").ToString(), "")
-                AvisarFormato(Url)
+                If FormatoSuportado(Url) Then AvisarFalha(Url) Else AvisarFormato(Url)
             End If
         Catch
         End Try

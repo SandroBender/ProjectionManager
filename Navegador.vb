@@ -71,6 +71,13 @@ Public Module Navegador
 
     'Abre uma página fixa no navegador uma única vez; todas as chamadas esperam a mesma carga
     Private ReadOnly Paginas As New Dictionary(Of WebView2, Task(Of Boolean))
+
+    'Faz as páginas abertas por AbrirPagina carregarem de novo no próximo uso (ex.: disco novo liberado)
+    Public Sub RecarregarPaginas()
+        For Each Nav As WebView2 In Paginas.Keys.ToList()
+            Paginas(Nav) = Task.FromResult(False) 'o próximo AbrirPagina navega de novo
+        Next
+    End Sub
     Public Function AbrirPagina(Nav As WebView2, Endereco As String) As Task(Of Boolean)
         Dim T As Task(Of Boolean) = Nothing
         If Not Paginas.TryGetValue(Nav, T) OrElse (T.IsCompleted AndAlso Not T.Result) Then
