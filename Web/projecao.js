@@ -40,28 +40,37 @@ function aplicarImagem(url) {
 
 // ---------- vídeo / áudio ----------
 const video = $('#midia');
-let midiaAtual = '';
+let midiaAtual = '', midiaInfo = null, tentativa = 1, erro1 = null;
 function aplicarMidia(m, pausado) {
   if (PREVIA) { mostrar(video, false); return; } // a prévia não toca (só mostra o aviso)
   if (!m || !m.url) {
-    if (midiaAtual) { video.pause(); video.removeAttribute('src'); video.load(); midiaAtual = ''; }
+    if (midiaAtual) { midiaAtual = ''; midiaInfo = null; video.pause(); video.removeAttribute('src'); video.load(); }
     mostrar(video, false);
     return;
   }
   video.classList.toggle('somente-audio', !m.video);
   mostrar(video, true);
   if (m.url !== midiaAtual) {
-    midiaAtual = m.url;
+    midiaAtual = m.url; midiaInfo = m; tentativa = 1; erro1 = null;
     video.src = m.url;
     video.currentTime = 0;
   }
   if (pausado) video.pause();
   else video.play().catch(() => {}); // um erro de formato é avisado pelo evento "error"
 }
+// se o 1º caminho (disco liberado) falhar, tenta o 2º (o programa entrega o arquivo); se os dois falharem, avisa com detalhes
 video.addEventListener('error', () => {
-  if (!midiaAtual) return;
-  const c = video.error ? video.error.code : 0;
-  avisarHost({ acao: 'midiaErro', url: midiaAtual, codigo: c });
+  if (!midiaAtual || !midiaInfo) return;
+  const c = video.error ? video.error.code : 0, d = video.error ? (video.error.message || '') : '';
+  if (tentativa === 1 && midiaInfo.url2) {
+    tentativa = 2; erro1 = { codigo: c, detalhe: d };
+    video.src = midiaInfo.url2;
+    video.play().catch(() => {});
+    return;
+  }
+  avisarHost({ acao: 'midiaErro', url: midiaInfo.url, url2: midiaInfo.url2 || '',
+    codigo1: erro1 ? erro1.codigo : c, detalhe1: erro1 ? erro1.detalhe : d,
+    codigo: tentativa === 2 ? c : '', detalhe: tentativa === 2 ? d : '(não havia 2º caminho)' });
 });
 
 // ---------- Harpa ----------

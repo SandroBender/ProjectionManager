@@ -50,7 +50,8 @@ Public Module Navegador
             Nav.CoreWebView2.SetVirtualHostNameToFolderMapping(HostApp, PastaWebApp(), CoreWebView2HostResourceAccessKind.Allow)
             Directory.CreateDirectory(PastaComposicoes())
             Nav.CoreWebView2.SetVirtualHostNameToFolderMapping(HostComposicoes, PastaComposicoes(), CoreWebView2HostResourceAccessKind.Allow)
-            MapearDiscos(Nav.CoreWebView2) 'discos já usados por vídeos/imagens da projeção
+            MapearDiscos(Nav.CoreWebView2) 'discos do computador (vídeos/imagens da projeção e dos players)
+            RegistrarServidorArquivos(Nav.CoreWebView2) 'caminho alternativo para vídeo/áudio
             Nav.CoreWebView2.Settings.AreDefaultContextMenusEnabled = False
             Nav.CoreWebView2.Settings.IsStatusBarEnabled = False
             AddHandler Nav.CoreWebView2.NewWindowRequested, Sub(s, e) e.Handled = True 'não abre janelas/pop-ups

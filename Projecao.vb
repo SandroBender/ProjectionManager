@@ -72,6 +72,79 @@ Public Module Projecao
         Return "https://" & HostDisco(Letra) & "/" & String.Join("/", Completo.Substring(3).Split("\"c).Select(Function(p) Uri.EscapeDataString(p)))
     End Function
 
+    '---- caminho alternativo: o próprio programa entrega o arquivo ao navegador, em pedaços ----
+    'Usado pela projeção se o caminho pelo disco liberado falhar (o telão tenta os dois).
+    Public ReadOnly HostArquivos As String = "arquivos." & HostLocal
+
+    Public Function UrlServidor(Caminho As String) As String
+        If String.IsNullOrWhiteSpace(Caminho) OrElse EhEndereco(Caminho) Then Return ""
+        Try
+            Dim Completo As String = Path.GetFullPath(Caminho)
+            Return "https://" & HostArquivos & "/f/" & Uri.EscapeDataString(Completo) & "/" & Uri.EscapeDataString(Path.GetFileName(Completo))
+        Catch
+            Return ""
+        End Try
+    End Function
+
+    'Chamado por Navegador.IniciarNavegador para cada navegador novo
+    Public Sub RegistrarServidorArquivos(Nav As CoreWebView2)
+        Nav.AddWebResourceRequestedFilter("https://" & HostArquivos & "/*", CoreWebView2WebResourceContext.All)
+        AddHandler Nav.WebResourceRequested, AddressOf ServirArquivo
+        AddHandler Nav.WebResourceResponseReceived, AddressOf RegistrarResposta
+    End Sub
+
+    Private Sub ServirArquivo(sender As Object, e As CoreWebView2WebResourceRequestedEventArgs)
+        Dim Nav As CoreWebView2 = DirectCast(sender, CoreWebView2)
+        Dim Ambiente As CoreWebView2Environment = Nav.Environment
+        Try
+            Dim U As New Uri(e.Request.Uri)
+            Dim Partes() As String = U.AbsolutePath.Split("/"c) '"", "f", caminho, nome
+            If Partes.Length < 3 OrElse Partes(1) <> "f" Then Throw New FileNotFoundException()
+            Dim Caminho As String = Uri.UnescapeDataString(Partes(2))
+            If Not File.Exists(Caminho) Then
+                e.Response = Ambiente.CreateWebResourceResponse(Nothing, 404, "Not Found", "Access-Control-Allow-Origin: *")
+                Exit Sub
+            End If
+            Dim Fluxo As New FileStream(Caminho, FileMode.Open, FileAccess.Read, FileShare.ReadWrite Or FileShare.Delete)
+            Dim Total As Long = Fluxo.Length
+            Dim Pedido As String = If(e.Request.Headers.Contains("Range"), e.Request.Headers.GetHeader("Range"), "")
+            Dim R As Intervalo = CalcularIntervalo(Pedido, Total)
+            Dim Cab As String = "Content-Type: " & TipoConteudo(Caminho) & vbCrLf & "Accept-Ranges: bytes" & vbCrLf & "Access-Control-Allow-Origin: *" & vbCrLf & "Cache-Control: no-cache"
+            If Not R.Valido Then
+                Fluxo.Dispose()
+                e.Response = Ambiente.CreateWebResourceResponse(Nothing, 416, "Range Not Satisfiable", Cab & vbCrLf & "Content-Range: bytes */" & Total)
+            ElseIf R.Parcial Then
+                e.Response = Ambiente.CreateWebResourceResponse(New FluxoParcial(Fluxo, R.Inicio, R.Tamanho), 206, "Partial Content",
+                    Cab & vbCrLf & "Content-Range: bytes " & R.Inicio & "-" & R.Fim & "/" & Total & vbCrLf & "Content-Length: " & R.Tamanho)
+            Else
+                e.Response = Ambiente.CreateWebResourceResponse(Fluxo, 200, "OK", Cab & vbCrLf & "Content-Length: " & Total)
+            End If
+        Catch ex As Exception
+            e.Response = Ambiente.CreateWebResourceResponse(Nothing, 500, "Erro", "Access-Control-Allow-Origin: *")
+        End Try
+    End Sub
+
+    'Última resposta recebida para cada arquivo de vídeo/áudio (aparece nos detalhes do aviso de erro)
+    Private ReadOnly UltimasRespostas As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
+    Private Sub RegistrarResposta(sender As Object, e As CoreWebView2WebResourceResponseReceivedEventArgs)
+        Try
+            Dim Url As String = e.Request.Uri
+            If Url.Contains("disco-") OrElse Url.Contains(HostArquivos) Then
+                SyncLock UltimasRespostas
+                    UltimasRespostas(Url.Split("?"c)(0)) = e.Response.StatusCode & " " & e.Response.ReasonPhrase
+                End SyncLock
+            End If
+        Catch
+        End Try
+    End Sub
+    Private Function UltimaResposta(Url As String) As String
+        Dim R As String = Nothing
+        SyncLock UltimasRespostas
+            If Not String.IsNullOrEmpty(Url) AndAlso UltimasRespostas.TryGetValue(Url, R) Then Return R
+        End SyncLock
+        Return "nenhuma"
+    End Function
+
     '---- formatos que o navegador toca ----
     Private ReadOnly ExtensoesSuportadas As New HashSet(Of String)(
         {".mp4", ".m4v", ".webm", ".ogv", ".mov", ".mp3", ".m4a", ".aac", ".wav", ".ogg", ".oga", ".opus", ".flac"}, StringComparer.OrdinalIgnoreCase)
@@ -118,11 +191,12 @@ Public Module Projecao
     End Sub
 
     'Formato compatível, mas o arquivo não abriu na projeção
-    Public Sub AvisarFalha(Endereco As String)
+    Public Sub AvisarFalha(Endereco As String, Optional Detalhes As String = "")
         If Not JaAvisados.Add("falha|" & Endereco) Then Exit Sub
         MsgBox("Não foi possível abrir """ & NomeMidia(Endereco) & """ na projeção." & vbCrLf & vbCrLf &
                "Verifique se o arquivo ainda existe nessa pasta e se não está só na nuvem (OneDrive: clique com o botão direito " &
-               "no arquivo e escolha ""Sempre manter neste dispositivo"").", vbExclamation, "Vídeo/Áudio")
+               "no arquivo e escolha ""Sempre manter neste dispositivo"")." &
+               If(Detalhes = "", "", vbCrLf & vbCrLf & "Detalhes técnicos:" & vbCrLf & Detalhes), vbExclamation, "Vídeo/Áudio")
     End Sub
 
     '---- o retrato do que deve aparecer ----
@@ -134,7 +208,7 @@ Public Module Projecao
         Dim Midia As String = MidiaAtual()
         Dim Aviso As String = Nothing
         If Midia <> "" AndAlso FormatoSuportado(Midia) Then
-            E("midia") = New Dictionary(Of String, Object) From {{"url", UrlArquivo(Midia)}, {"nome", NomeMidia(Midia)}, {"video", Not EhAudio(Midia)}}
+            E("midia") = New Dictionary(Of String, Object) From {{"url", UrlArquivo(Midia)}, {"url2", UrlServidor(Midia)}, {"nome", NomeMidia(Midia)}, {"video", Not EhAudio(Midia)}}
             Aviso = If(EhAudio(Midia), "♪ ÁUDIO: ", "▶ VÍDEO: ") & NomeMidia(Midia)
         End If
         If PaginaInternetAtiva() Then Aviso = "INTERNET EM EXIBIÇÃO"
@@ -165,8 +239,14 @@ Public Module Projecao
         Try
             Dim M = Json.Deserialize(Of Dictionary(Of String, Object))(e.WebMessageAsJson)
             If M IsNot Nothing AndAlso M.ContainsKey("acao") AndAlso M("acao").ToString() = "midiaErro" Then
-                Dim Url As String = If(M.ContainsKey("url") AndAlso M("url") IsNot Nothing, M("url").ToString(), "")
-                If FormatoSuportado(Url) Then AvisarFalha(Url) Else AvisarFormato(Url)
+                Dim Texto = Function(C As String) If(M.ContainsKey(C) AndAlso M(C) IsNot Nothing, M(C).ToString(), "")
+                Dim Url As String = Texto("url")
+                If Not FormatoSuportado(Url) Then
+                    AvisarFormato(Url)
+                Else
+                    AvisarFalha(Url, "Caminho 1: erro " & Texto("codigo1") & " " & Texto("detalhe1") & " | resposta: " & UltimaResposta(Url) & vbCrLf &
+                                     "Caminho 2: erro " & Texto("codigo") & " " & Texto("detalhe") & " | resposta: " & UltimaResposta(Texto("url2")))
+                End If
             End If
         Catch
         End Try

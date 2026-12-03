@@ -139,6 +139,7 @@
     <Compile Include="Composicao.vb" />
     <Compile Include="IgualarBiblias.vb" />
     <Compile Include="ImagensBiblia.vb" />
+    <Compile Include="IntervaloBytes.vb" />
     <Compile Include="Links.vb" />
     <Compile Include="ReferenciasBiblicas.vb" />
     <Compile Include="SlideBiblia.vb" />
