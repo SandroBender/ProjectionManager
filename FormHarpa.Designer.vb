@@ -29,8 +29,8 @@ Partial Class FormHarpa
         Me.lblZoom = New System.Windows.Forms.Label()
         Me.rbLigado = New System.Windows.Forms.RadioButton()
         Me.pnlPosicaoTexto = New System.Windows.Forms.Panel()
-        Me.lblPosicaoTexto = New System.Windows.Forms.Label()
         Me.cboPosicaoTexto = New System.Windows.Forms.ComboBox()
+        Me.lblPosicaoTexto = New System.Windows.Forms.Label()
         Me.rbDesligado = New System.Windows.Forms.RadioButton()
         Me.chkAdicionarTitulo = New System.Windows.Forms.CheckBox()
         Me.rtbEstrofe = New System.Windows.Forms.RichTextBox()
@@ -60,9 +60,9 @@ Partial Class FormHarpa
         Me.lblArquivoAudio = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.lblPastaAudio = New System.Windows.Forms.Label()
-        Me.pnlPosicaoTexto.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlPosicaoTexto.SuspendLayout()
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -99,7 +99,7 @@ Partial Class FormHarpa
         '
         Me.Label9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label9.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.Location = New System.Drawing.Point(383, 44)
+        Me.Label9.Location = New System.Drawing.Point(387, 43)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(132, 14)
         Me.Label9.TabIndex = 42
@@ -110,7 +110,7 @@ Partial Class FormHarpa
         '
         Me.trkZoom.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.trkZoom.BackColor = System.Drawing.Color.White
-        Me.trkZoom.Location = New System.Drawing.Point(383, 12)
+        Me.trkZoom.Location = New System.Drawing.Point(387, 12)
         Me.trkZoom.Maximum = 78
         Me.trkZoom.Minimum = 38
         Me.trkZoom.Name = "trkZoom"
@@ -125,43 +125,12 @@ Partial Class FormHarpa
         Me.lblZoom.BackColor = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(216, Byte), Integer))
         Me.lblZoom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblZoom.ForeColor = System.Drawing.Color.DarkGray
-        Me.lblZoom.Location = New System.Drawing.Point(520, 27)
+        Me.lblZoom.Location = New System.Drawing.Point(527, 27)
         Me.lblZoom.Name = "lblZoom"
         Me.lblZoom.Size = New System.Drawing.Size(23, 16)
         Me.lblZoom.TabIndex = 43
         Me.lblZoom.Text = "58"
         Me.lblZoom.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'pnlPosicaoTexto
-        '
-        Me.pnlPosicaoTexto.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlPosicaoTexto.BackColor = System.Drawing.Color.Transparent
-        Me.pnlPosicaoTexto.Controls.Add(Me.cboPosicaoTexto)
-        Me.pnlPosicaoTexto.Controls.Add(Me.lblPosicaoTexto)
-        Me.pnlPosicaoTexto.Location = New System.Drawing.Point(289, 12)
-        Me.pnlPosicaoTexto.Name = "pnlPosicaoTexto"
-        Me.pnlPosicaoTexto.Size = New System.Drawing.Size(86, 44)
-        Me.pnlPosicaoTexto.TabIndex = 50
-        '
-        'lblPosicaoTexto
-        '
-        Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPosicaoTexto.Location = New System.Drawing.Point(0, 2)
-        Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
-        Me.lblPosicaoTexto.Size = New System.Drawing.Size(86, 15)
-        Me.lblPosicaoTexto.TabIndex = 0
-        Me.lblPosicaoTexto.Text = "Texto na tela:"
-        '
-        'cboPosicaoTexto
-        '
-        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboPosicaoTexto.FormattingEnabled = True
-        Me.cboPosicaoTexto.Items.AddRange(New Object() {"Topo", "Centro"})
-        Me.cboPosicaoTexto.Location = New System.Drawing.Point(2, 19)
-        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
-        Me.cboPosicaoTexto.Size = New System.Drawing.Size(80, 21)
-        Me.cboPosicaoTexto.TabIndex = 1
         '
         'rbLigado
         '
@@ -177,6 +146,37 @@ Partial Class FormHarpa
         Me.rbLigado.Text = "Ligado"
         Me.rbLigado.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.rbLigado.UseVisualStyleBackColor = False
+        '
+        'pnlPosicaoTexto
+        '
+        Me.pnlPosicaoTexto.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPosicaoTexto.BackColor = System.Drawing.Color.Transparent
+        Me.pnlPosicaoTexto.Controls.Add(Me.cboPosicaoTexto)
+        Me.pnlPosicaoTexto.Controls.Add(Me.lblPosicaoTexto)
+        Me.pnlPosicaoTexto.Location = New System.Drawing.Point(289, 12)
+        Me.pnlPosicaoTexto.Name = "pnlPosicaoTexto"
+        Me.pnlPosicaoTexto.Size = New System.Drawing.Size(86, 44)
+        Me.pnlPosicaoTexto.TabIndex = 50
+        '
+        'cboPosicaoTexto
+        '
+        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPosicaoTexto.FormattingEnabled = True
+        Me.cboPosicaoTexto.Items.AddRange(New Object() {"Topo", "Centro"})
+        Me.cboPosicaoTexto.Location = New System.Drawing.Point(2, 19)
+        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
+        Me.cboPosicaoTexto.Size = New System.Drawing.Size(80, 21)
+        Me.cboPosicaoTexto.TabIndex = 1
+        '
+        'lblPosicaoTexto
+        '
+        Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPosicaoTexto.Location = New System.Drawing.Point(0, 2)
+        Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
+        Me.lblPosicaoTexto.Size = New System.Drawing.Size(86, 15)
+        Me.lblPosicaoTexto.TabIndex = 0
+        Me.lblPosicaoTexto.Text = "Texto na tela:"
         '
         'rbDesligado
         '
@@ -509,17 +509,17 @@ Partial Class FormHarpa
         '
         'webAudio
         '
+        Me.webAudio.AllowExternalDrop = True
         Me.webAudio.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.webAudio.Enabled = True
-        Me.webAudio.Location = New System.Drawing.Point(119, 52)
-        Me.webAudio.Name = "webAudio"
         Me.webAudio.CreationProperties = Nothing
         Me.webAudio.DefaultBackgroundColor = System.Drawing.Color.FromArgb(CType(CType(29, Byte), Integer), CType(CType(27, Byte), Integer), CType(CType(34, Byte), Integer))
-        Me.webAudio.ZoomFactor = 1.0R
+        Me.webAudio.Location = New System.Drawing.Point(119, 52)
+        Me.webAudio.Name = "webAudio"
         Me.webAudio.Size = New System.Drawing.Size(270, 47)
         Me.webAudio.TabIndex = 47
         Me.webAudio.Visible = False
+        Me.webAudio.ZoomFactor = 1.0R
         '
         'btnEscolherPasta
         '
@@ -591,10 +591,10 @@ Partial Class FormHarpa
         Me.Controls.Add(Me.SplitContainer1)
         Me.Name = "FormHarpa"
         Me.Text = "Form Harpa"
-        Me.pnlPosicaoTexto.ResumeLayout(False)
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlPosicaoTexto.ResumeLayout(False)
         Me.SplitContainer1.Panel1.ResumeLayout(False)
         Me.SplitContainer1.Panel1.PerformLayout()
         Me.SplitContainer1.Panel2.ResumeLayout(False)

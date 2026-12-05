@@ -31,6 +31,7 @@ Partial Class FormBiblia
         Me.lstCapitulos = New System.Windows.Forms.ListBox()
         Me.lstVersiculos = New System.Windows.Forms.ListBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.GroupBox4 = New System.Windows.Forms.GroupBox()
         Me.trkZoom = New System.Windows.Forms.TrackBar()
         Me.lblZoom = New System.Windows.Forms.Label()
@@ -55,8 +56,11 @@ Partial Class FormBiblia
         Me.rbNoAssunto = New System.Windows.Forms.RadioButton()
         Me.rbNaBiblia = New System.Windows.Forms.RadioButton()
         Me.TabRef = New System.Windows.Forms.TabPage()
-        Me.lstReferencias = New System.Windows.Forms.ListBox()
+        Me.btnVoltarOrigem = New System.Windows.Forms.Button()
         Me.lblCreditoRef = New System.Windows.Forms.Label()
+        Me.lstReferencias = New System.Windows.Forms.ListBox()
+        Me.TabHistorico = New System.Windows.Forms.TabPage()
+        Me.lstHistorico = New System.Windows.Forms.ListBox()
         Me.TabImagem = New System.Windows.Forms.TabPage()
         Me.lblModoImagem = New System.Windows.Forms.Label()
         Me.cboModoImagem = New System.Windows.Forms.ComboBox()
@@ -64,16 +68,11 @@ Partial Class FormBiblia
         Me.cboPosicaoTexto = New System.Windows.Forms.ComboBox()
         Me.lblTempoFoco = New System.Windows.Forms.Label()
         Me.nudTempoFoco = New System.Windows.Forms.NumericUpDown()
-        Me.btnPastaImagens = New System.Windows.Forms.Button()
         Me.btnRecarregarImagens = New System.Windows.Forms.Button()
         Me.lblTempoTroca = New System.Windows.Forms.Label()
         Me.nudTempoTroca = New System.Windows.Forms.NumericUpDown()
-        Me.lblImagemStatus = New System.Windows.Forms.Label()
         Me.picImagemBiblia = New System.Windows.Forms.PictureBox()
         Me.lblImagemOrigem = New System.Windows.Forms.Label()
-        Me.btnVoltarOrigem = New System.Windows.Forms.Button()
-        Me.TabHistorico = New System.Windows.Forms.TabPage()
-        Me.lstHistorico = New System.Windows.Forms.ListBox()
         Me.btnLimpar = New System.Windows.Forms.Button()
         Me.btnSubstituir = New System.Windows.Forms.Button()
         Me.btnAdicionar = New System.Windows.Forms.Button()
@@ -86,19 +85,21 @@ Partial Class FormBiblia
         Me.Label4 = New System.Windows.Forms.Label()
         Me.btnAvancarAdicionando = New System.Windows.Forms.Button()
         Me.txtSelecionado = New System.Windows.Forms.TextBox()
+        Me.lblImagemStatus = New System.Windows.Forms.Label()
+        Me.btnPastaImagens = New System.Windows.Forms.Button()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
         Me.GroupBox4.SuspendLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.nudTempoFoco, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.nudTempoTroca, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picImagemBiblia, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
         Me.tabPesquisa.SuspendLayout()
         Me.TabLocalizar.SuspendLayout()
         Me.TabRef.SuspendLayout()
-        Me.TabImagem.SuspendLayout()
         Me.TabHistorico.SuspendLayout()
+        CType(Me.nudTempoFoco, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.nudTempoTroca, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.picImagemBiblia, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.TableLayoutPanel2.SuspendLayout()
         Me.tlpLocalizar.SuspendLayout()
         Me.TableLayoutPanel4.SuspendLayout()
@@ -214,6 +215,7 @@ Partial Class FormBiblia
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(216, Byte), Integer))
         Me.TableLayoutPanel2.SetColumnSpan(Me.GroupBox1, 4)
+        Me.GroupBox1.Controls.Add(Me.GroupBox3)
         Me.GroupBox1.Controls.Add(Me.GroupBox4)
         Me.GroupBox1.Controls.Add(Me.GroupBox2)
         Me.GroupBox1.Controls.Add(Me.rbLigado)
@@ -221,21 +223,43 @@ Partial Class FormBiblia
         Me.GroupBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.Location = New System.Drawing.Point(3, 3)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(861, 64)
+        Me.GroupBox1.Size = New System.Drawing.Size(861, 134)
         Me.GroupBox1.TabIndex = 30
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Operação:"
         '
+        'GroupBox3
+        '
+        Me.GroupBox3.BackColor = System.Drawing.Color.Lavender
+        Me.GroupBox3.Controls.Add(Me.lblImagemStatus)
+        Me.GroupBox3.Controls.Add(Me.lblImagemOrigem)
+        Me.GroupBox3.Controls.Add(Me.lblTempoTroca)
+        Me.GroupBox3.Controls.Add(Me.picImagemBiblia)
+        Me.GroupBox3.Controls.Add(Me.nudTempoTroca)
+        Me.GroupBox3.Controls.Add(Me.cboModoImagem)
+        Me.GroupBox3.Controls.Add(Me.btnRecarregarImagens)
+        Me.GroupBox3.Controls.Add(Me.btnPastaImagens)
+        Me.GroupBox3.Controls.Add(Me.lblModoImagem)
+        Me.GroupBox3.Controls.Add(Me.nudTempoFoco)
+        Me.GroupBox3.Controls.Add(Me.lblTempoFoco)
+        Me.GroupBox3.Controls.Add(Me.lblPosicaoTexto)
+        Me.GroupBox3.Controls.Add(Me.cboPosicaoTexto)
+        Me.GroupBox3.Location = New System.Drawing.Point(301, 7)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Size = New System.Drawing.Size(560, 124)
+        Me.GroupBox3.TabIndex = 43
+        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.Text = "Imagens"
+        '
         'GroupBox4
         '
-        Me.GroupBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox4.BackColor = System.Drawing.Color.Lavender
         Me.GroupBox4.Controls.Add(Me.trkZoom)
         Me.GroupBox4.Controls.Add(Me.lblZoom)
         Me.GroupBox4.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox4.Location = New System.Drawing.Point(685, 7)
+        Me.GroupBox4.Location = New System.Drawing.Point(125, 66)
         Me.GroupBox4.Name = "GroupBox4"
-        Me.GroupBox4.Size = New System.Drawing.Size(170, 51)
+        Me.GroupBox4.Size = New System.Drawing.Size(170, 59)
         Me.GroupBox4.TabIndex = 42
         Me.GroupBox4.TabStop = False
         Me.GroupBox4.Text = "Zoom da Projeção"
@@ -243,7 +267,7 @@ Partial Class FormBiblia
         'trkZoom
         '
         Me.trkZoom.BackColor = System.Drawing.Color.White
-        Me.trkZoom.Location = New System.Drawing.Point(6, 16)
+        Me.trkZoom.Location = New System.Drawing.Point(6, 17)
         Me.trkZoom.Maximum = 78
         Me.trkZoom.Minimum = 38
         Me.trkZoom.Name = "trkZoom"
@@ -257,7 +281,7 @@ Partial Class FormBiblia
         Me.lblZoom.BackColor = System.Drawing.Color.Lavender
         Me.lblZoom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblZoom.ForeColor = System.Drawing.Color.DarkGray
-        Me.lblZoom.Location = New System.Drawing.Point(141, 16)
+        Me.lblZoom.Location = New System.Drawing.Point(142, 18)
         Me.lblZoom.Name = "lblZoom"
         Me.lblZoom.Size = New System.Drawing.Size(23, 16)
         Me.lblZoom.TabIndex = 35
@@ -270,9 +294,9 @@ Partial Class FormBiblia
         Me.GroupBox2.Controls.Add(Me.rbNVI)
         Me.GroupBox2.Controls.Add(Me.rbACF)
         Me.GroupBox2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox2.Location = New System.Drawing.Point(235, 15)
+        Me.GroupBox2.Location = New System.Drawing.Point(125, 14)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(103, 42)
+        Me.GroupBox2.Size = New System.Drawing.Size(170, 43)
         Me.GroupBox2.TabIndex = 40
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "Versão:"
@@ -281,7 +305,7 @@ Partial Class FormBiblia
         '
         Me.rbNVI.AutoSize = True
         Me.rbNVI.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbNVI.Location = New System.Drawing.Point(56, 16)
+        Me.rbNVI.Location = New System.Drawing.Point(57, 15)
         Me.rbNVI.Name = "rbNVI"
         Me.rbNVI.Size = New System.Drawing.Size(43, 17)
         Me.rbNVI.TabIndex = 1
@@ -292,7 +316,7 @@ Partial Class FormBiblia
         '
         Me.rbACF.AutoSize = True
         Me.rbACF.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbACF.Location = New System.Drawing.Point(6, 16)
+        Me.rbACF.Location = New System.Drawing.Point(6, 15)
         Me.rbACF.Name = "rbACF"
         Me.rbACF.Size = New System.Drawing.Size(45, 17)
         Me.rbACF.TabIndex = 0
@@ -305,9 +329,9 @@ Partial Class FormBiblia
         Me.rbLigado.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rbLigado.Image = CType(resources.GetObject("rbLigado.Image"), System.Drawing.Image)
         Me.rbLigado.ImageAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.rbLigado.Location = New System.Drawing.Point(118, 17)
+        Me.rbLigado.Location = New System.Drawing.Point(8, 66)
         Me.rbLigado.Name = "rbLigado"
-        Me.rbLigado.Size = New System.Drawing.Size(100, 39)
+        Me.rbLigado.Size = New System.Drawing.Size(107, 39)
         Me.rbLigado.TabIndex = 9
         Me.rbLigado.TabStop = True
         Me.rbLigado.Text = "Ligado"
@@ -330,7 +354,7 @@ Partial Class FormBiblia
         'rtbVersiculo
         '
         Me.rtbVersiculo.Font = New System.Drawing.Font("Calibri", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rtbVersiculo.Location = New System.Drawing.Point(18, 216)
+        Me.rtbVersiculo.Location = New System.Drawing.Point(18, 251)
         Me.rtbVersiculo.Name = "rtbVersiculo"
         Me.rtbVersiculo.Size = New System.Drawing.Size(410, 224)
         Me.rtbVersiculo.TabIndex = 39
@@ -453,7 +477,7 @@ Partial Class FormBiblia
         Me.tabPesquisa.Controls.Add(Me.TabHistorico)
         Me.tabPesquisa.Controls.Add(Me.TabImagem)
         Me.tabPesquisa.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.tabPesquisa.Location = New System.Drawing.Point(434, 216)
+        Me.tabPesquisa.Location = New System.Drawing.Point(434, 251)
         Me.tabPesquisa.Name = "tabPesquisa"
         Me.tabPesquisa.SelectedIndex = 0
         Me.tabPesquisa.Size = New System.Drawing.Size(430, 224)
@@ -536,32 +560,6 @@ Partial Class FormBiblia
         Me.TabRef.TabIndex = 2
         Me.TabRef.Text = "Referências"
         '
-        'lstReferencias
-        '
-        Me.lstReferencias.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lstReferencias.BackColor = System.Drawing.Color.FromArgb(CType(CType(232, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(236, Byte), Integer))
-        Me.lstReferencias.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lstReferencias.FormattingEnabled = True
-        Me.lstReferencias.ItemHeight = 15
-        Me.lstReferencias.Location = New System.Drawing.Point(3, 11)
-        Me.lstReferencias.Name = "lstReferencias"
-        Me.lstReferencias.Size = New System.Drawing.Size(416, 160)
-        Me.lstReferencias.TabIndex = 45
-        '
-        'lblCreditoRef
-        '
-        Me.lblCreditoRef.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblCreditoRef.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCreditoRef.Location = New System.Drawing.Point(226, 176)
-        Me.lblCreditoRef.Name = "lblCreditoRef"
-        Me.lblCreditoRef.Size = New System.Drawing.Size(193, 20)
-        Me.lblCreditoRef.TabIndex = 46
-        Me.lblCreditoRef.Text = "Referências cruzadas: OpenBible.info (CC BY)"
-        Me.lblCreditoRef.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
         'btnVoltarOrigem
         '
         Me.btnVoltarOrigem.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
@@ -578,157 +576,31 @@ Partial Class FormBiblia
         Me.btnVoltarOrigem.UseVisualStyleBackColor = False
         Me.btnVoltarOrigem.Visible = False
         '
-        'TabImagem
+        'lblCreditoRef
         '
-        Me.TabImagem.BackColor = System.Drawing.Color.FromArgb(CType(CType(187, Byte), Integer), CType(CType(187, Byte), Integer), CType(CType(202, Byte), Integer))
-        Me.TabImagem.Controls.Add(Me.lblModoImagem)
-        Me.TabImagem.Controls.Add(Me.cboModoImagem)
-        Me.TabImagem.Controls.Add(Me.lblPosicaoTexto)
-        Me.TabImagem.Controls.Add(Me.cboPosicaoTexto)
-        Me.TabImagem.Controls.Add(Me.lblTempoFoco)
-        Me.TabImagem.Controls.Add(Me.nudTempoFoco)
-        Me.TabImagem.Controls.Add(Me.btnPastaImagens)
-        Me.TabImagem.Controls.Add(Me.btnRecarregarImagens)
-        Me.TabImagem.Controls.Add(Me.lblTempoTroca)
-        Me.TabImagem.Controls.Add(Me.nudTempoTroca)
-        Me.TabImagem.Controls.Add(Me.lblImagemStatus)
-        Me.TabImagem.Controls.Add(Me.picImagemBiblia)
-        Me.TabImagem.Controls.Add(Me.lblImagemOrigem)
-        Me.TabImagem.Location = New System.Drawing.Point(4, 22)
-        Me.TabImagem.Name = "TabImagem"
-        Me.TabImagem.Size = New System.Drawing.Size(422, 198)
-        Me.TabImagem.TabIndex = 3
-        Me.TabImagem.Text = "Imagem"
+        Me.lblCreditoRef.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCreditoRef.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCreditoRef.Location = New System.Drawing.Point(226, 176)
+        Me.lblCreditoRef.Name = "lblCreditoRef"
+        Me.lblCreditoRef.Size = New System.Drawing.Size(193, 20)
+        Me.lblCreditoRef.TabIndex = 46
+        Me.lblCreditoRef.Text = "Referências cruzadas: OpenBible.info (CC BY)"
+        Me.lblCreditoRef.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'lblModoImagem
+        'lstReferencias
         '
-        Me.lblModoImagem.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblModoImagem.Text = "Modo:"
-        Me.lblModoImagem.Location = New System.Drawing.Point(6, 9)
-        Me.lblModoImagem.Name = "lblModoImagem"
-        Me.lblModoImagem.Size = New System.Drawing.Size(70, 16)
-        Me.lblModoImagem.TabIndex = 0
-        '
-        'cboModoImagem
-        '
-        Me.cboModoImagem.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboModoImagem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboModoImagem.Location = New System.Drawing.Point(78, 6)
-        Me.cboModoImagem.Name = "cboModoImagem"
-        Me.cboModoImagem.Size = New System.Drawing.Size(140, 21)
-        Me.cboModoImagem.TabIndex = 1
-        '
-        'lblPosicaoTexto
-        '
-        Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPosicaoTexto.Text = "Texto:"
-        Me.lblPosicaoTexto.Location = New System.Drawing.Point(6, 37)
-        Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
-        Me.lblPosicaoTexto.Size = New System.Drawing.Size(70, 16)
-        Me.lblPosicaoTexto.TabIndex = 2
-        '
-        'cboPosicaoTexto
-        '
-        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboPosicaoTexto.Location = New System.Drawing.Point(78, 34)
-        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
-        Me.cboPosicaoTexto.Size = New System.Drawing.Size(140, 21)
-        Me.cboPosicaoTexto.TabIndex = 3
-        '
-        'lblTempoFoco
-        '
-        Me.lblTempoFoco.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTempoFoco.Text = "Foco após (seg.):"
-        Me.lblTempoFoco.Location = New System.Drawing.Point(6, 65)
-        Me.lblTempoFoco.Name = "lblTempoFoco"
-        Me.lblTempoFoco.Size = New System.Drawing.Size(92, 16)
-        Me.lblTempoFoco.TabIndex = 4
-        '
-        'nudTempoFoco
-        '
-        Me.nudTempoFoco.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.nudTempoFoco.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        Me.nudTempoFoco.Maximum = New Decimal(New Integer() {120, 0, 0, 0})
-        Me.nudTempoFoco.Value = New Decimal(New Integer() {8, 0, 0, 0})
-        Me.nudTempoFoco.Location = New System.Drawing.Point(100, 62)
-        Me.nudTempoFoco.Name = "nudTempoFoco"
-        Me.nudTempoFoco.Size = New System.Drawing.Size(50, 20)
-        Me.nudTempoFoco.TabIndex = 5
-        '
-        'btnPastaImagens
-        '
-        Me.btnPastaImagens.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnPastaImagens.Text = "Abrir pasta"
-        Me.btnPastaImagens.BackColor = System.Drawing.Color.Lavender
-        Me.btnPastaImagens.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnPastaImagens.UseVisualStyleBackColor = False
-        Me.btnPastaImagens.Location = New System.Drawing.Point(6, 92)
-        Me.btnPastaImagens.Name = "btnPastaImagens"
-        Me.btnPastaImagens.Size = New System.Drawing.Size(104, 26)
-        Me.btnPastaImagens.TabIndex = 6
-        '
-        'btnRecarregarImagens
-        '
-        Me.btnRecarregarImagens.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnRecarregarImagens.Text = "Recarregar"
-        Me.btnRecarregarImagens.BackColor = System.Drawing.Color.Lavender
-        Me.btnRecarregarImagens.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnRecarregarImagens.UseVisualStyleBackColor = False
-        Me.btnRecarregarImagens.Location = New System.Drawing.Point(114, 92)
-        Me.btnRecarregarImagens.Name = "btnRecarregarImagens"
-        Me.btnRecarregarImagens.Size = New System.Drawing.Size(104, 26)
-        Me.btnRecarregarImagens.TabIndex = 7
-        '
-        'lblTempoTroca
-        '
-        Me.lblTempoTroca.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTempoTroca.Text = "Trocar imagem a cada (seg.):"
-        Me.lblTempoTroca.Location = New System.Drawing.Point(6, 128)
-        Me.lblTempoTroca.Name = "lblTempoTroca"
-        Me.lblTempoTroca.Size = New System.Drawing.Size(150, 16)
-        Me.lblTempoTroca.TabIndex = 8
-        '
-        'nudTempoTroca
-        '
-        Me.nudTempoTroca.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.nudTempoTroca.Minimum = New Decimal(New Integer() {2, 0, 0, 0})
-        Me.nudTempoTroca.Maximum = New Decimal(New Integer() {120, 0, 0, 0})
-        Me.nudTempoTroca.Value = New Decimal(New Integer() {6, 0, 0, 0})
-        Me.nudTempoTroca.Location = New System.Drawing.Point(158, 125)
-        Me.nudTempoTroca.Name = "nudTempoTroca"
-        Me.nudTempoTroca.Size = New System.Drawing.Size(50, 20)
-        Me.nudTempoTroca.TabIndex = 9
-        '
-        'lblImagemStatus
-        '
-        Me.lblImagemStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.5!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblImagemStatus.Text = "Pasta IMAGENS\Biblia\<Livro>\ - ex.: 23.jpg, 3_16.jpg, 3_1-8.jpg. Várias imagens: 3_16_1.jpg, 3_16_2.jpg"
-        Me.lblImagemStatus.Location = New System.Drawing.Point(6, 152)
-        Me.lblImagemStatus.Name = "lblImagemStatus"
-        Me.lblImagemStatus.Size = New System.Drawing.Size(212, 42)
-        Me.lblImagemStatus.TabIndex = 9
-        '
-        'picImagemBiblia
-        '
-        Me.picImagemBiblia.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.picImagemBiblia.BackColor = System.Drawing.Color.Black
-        Me.picImagemBiblia.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.picImagemBiblia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.picImagemBiblia.TabStop = False
-        Me.picImagemBiblia.Location = New System.Drawing.Point(224, 6)
-        Me.picImagemBiblia.Name = "picImagemBiblia"
-        Me.picImagemBiblia.Size = New System.Drawing.Size(194, 120)
-        Me.picImagemBiblia.TabIndex = 10
-        '
-        'lblImagemOrigem
-        '
-        Me.lblImagemOrigem.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.5!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblImagemOrigem.Text = "Nenhuma imagem para este versículo."
-        Me.lblImagemOrigem.Location = New System.Drawing.Point(224, 128)
-        Me.lblImagemOrigem.Name = "lblImagemOrigem"
-        Me.lblImagemOrigem.Size = New System.Drawing.Size(194, 66)
-        Me.lblImagemOrigem.TabIndex = 11
+        Me.lstReferencias.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lstReferencias.BackColor = System.Drawing.Color.FromArgb(CType(CType(232, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(236, Byte), Integer))
+        Me.lstReferencias.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lstReferencias.FormattingEnabled = True
+        Me.lstReferencias.ItemHeight = 15
+        Me.lstReferencias.Location = New System.Drawing.Point(3, 11)
+        Me.lstReferencias.Name = "lstReferencias"
+        Me.lstReferencias.Size = New System.Drawing.Size(416, 154)
+        Me.lstReferencias.TabIndex = 45
         '
         'TabHistorico
         '
@@ -754,6 +626,124 @@ Partial Class FormBiblia
         Me.lstHistorico.Name = "lstHistorico"
         Me.lstHistorico.Size = New System.Drawing.Size(416, 184)
         Me.lstHistorico.TabIndex = 44
+        '
+        'TabImagem
+        '
+        Me.TabImagem.BackColor = System.Drawing.Color.FromArgb(CType(CType(187, Byte), Integer), CType(CType(187, Byte), Integer), CType(CType(202, Byte), Integer))
+        Me.TabImagem.Location = New System.Drawing.Point(4, 22)
+        Me.TabImagem.Name = "TabImagem"
+        Me.TabImagem.Size = New System.Drawing.Size(422, 198)
+        Me.TabImagem.TabIndex = 3
+        Me.TabImagem.Text = "Imagem"
+        '
+        'lblModoImagem
+        '
+        Me.lblModoImagem.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblModoImagem.Location = New System.Drawing.Point(8, 14)
+        Me.lblModoImagem.Name = "lblModoImagem"
+        Me.lblModoImagem.Size = New System.Drawing.Size(38, 12)
+        Me.lblModoImagem.TabIndex = 0
+        Me.lblModoImagem.Text = "Modo:"
+        '
+        'cboModoImagem
+        '
+        Me.cboModoImagem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboModoImagem.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboModoImagem.Location = New System.Drawing.Point(6, 27)
+        Me.cboModoImagem.Name = "cboModoImagem"
+        Me.cboModoImagem.Size = New System.Drawing.Size(118, 21)
+        Me.cboModoImagem.TabIndex = 1
+        '
+        'lblPosicaoTexto
+        '
+        Me.lblPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPosicaoTexto.Location = New System.Drawing.Point(133, 12)
+        Me.lblPosicaoTexto.Name = "lblPosicaoTexto"
+        Me.lblPosicaoTexto.Size = New System.Drawing.Size(38, 12)
+        Me.lblPosicaoTexto.TabIndex = 2
+        Me.lblPosicaoTexto.Text = "Texto:"
+        '
+        'cboPosicaoTexto
+        '
+        Me.cboPosicaoTexto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboPosicaoTexto.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPosicaoTexto.Location = New System.Drawing.Point(130, 27)
+        Me.cboPosicaoTexto.Name = "cboPosicaoTexto"
+        Me.cboPosicaoTexto.Size = New System.Drawing.Size(118, 21)
+        Me.cboPosicaoTexto.TabIndex = 3
+        '
+        'lblTempoFoco
+        '
+        Me.lblTempoFoco.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTempoFoco.Location = New System.Drawing.Point(5, 51)
+        Me.lblTempoFoco.Name = "lblTempoFoco"
+        Me.lblTempoFoco.Size = New System.Drawing.Size(58, 28)
+        Me.lblTempoFoco.TabIndex = 4
+        Me.lblTempoFoco.Text = "Foco após" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(seg):"
+        '
+        'nudTempoFoco
+        '
+        Me.nudTempoFoco.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.nudTempoFoco.Location = New System.Drawing.Point(66, 56)
+        Me.nudTempoFoco.Maximum = New Decimal(New Integer() {120, 0, 0, 0})
+        Me.nudTempoFoco.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+        Me.nudTempoFoco.Name = "nudTempoFoco"
+        Me.nudTempoFoco.Size = New System.Drawing.Size(50, 20)
+        Me.nudTempoFoco.TabIndex = 5
+        Me.nudTempoFoco.Value = New Decimal(New Integer() {8, 0, 0, 0})
+        '
+        'btnRecarregarImagens
+        '
+        Me.btnRecarregarImagens.BackColor = System.Drawing.Color.Lavender
+        Me.btnRecarregarImagens.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnRecarregarImagens.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnRecarregarImagens.Location = New System.Drawing.Point(455, 95)
+        Me.btnRecarregarImagens.Name = "btnRecarregarImagens"
+        Me.btnRecarregarImagens.Size = New System.Drawing.Size(90, 26)
+        Me.btnRecarregarImagens.TabIndex = 7
+        Me.btnRecarregarImagens.Text = "Recarregar"
+        Me.btnRecarregarImagens.UseVisualStyleBackColor = False
+        '
+        'lblTempoTroca
+        '
+        Me.lblTempoTroca.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTempoTroca.Location = New System.Drawing.Point(121, 51)
+        Me.lblTempoTroca.Name = "lblTempoTroca"
+        Me.lblTempoTroca.Size = New System.Drawing.Size(77, 28)
+        Me.lblTempoTroca.TabIndex = 8
+        Me.lblTempoTroca.Text = "Trocar imagem" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "a cada (seg.):"
+        '
+        'nudTempoTroca
+        '
+        Me.nudTempoTroca.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.nudTempoTroca.Location = New System.Drawing.Point(198, 56)
+        Me.nudTempoTroca.Maximum = New Decimal(New Integer() {120, 0, 0, 0})
+        Me.nudTempoTroca.Minimum = New Decimal(New Integer() {2, 0, 0, 0})
+        Me.nudTempoTroca.Name = "nudTempoTroca"
+        Me.nudTempoTroca.Size = New System.Drawing.Size(50, 20)
+        Me.nudTempoTroca.TabIndex = 9
+        Me.nudTempoTroca.Value = New Decimal(New Integer() {6, 0, 0, 0})
+        '
+        'picImagemBiblia
+        '
+        Me.picImagemBiblia.BackColor = System.Drawing.Color.Black
+        Me.picImagemBiblia.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.picImagemBiblia.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.picImagemBiblia.Location = New System.Drawing.Point(255, 7)
+        Me.picImagemBiblia.Name = "picImagemBiblia"
+        Me.picImagemBiblia.Size = New System.Drawing.Size(194, 120)
+        Me.picImagemBiblia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.picImagemBiblia.TabIndex = 10
+        Me.picImagemBiblia.TabStop = False
+        '
+        'lblImagemOrigem
+        '
+        Me.lblImagemOrigem.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.5!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblImagemOrigem.Location = New System.Drawing.Point(455, 10)
+        Me.lblImagemOrigem.Name = "lblImagemOrigem"
+        Me.lblImagemOrigem.Size = New System.Drawing.Size(96, 50)
+        Me.lblImagemOrigem.TabIndex = 11
+        Me.lblImagemOrigem.Text = "Nenhuma imagem para este versículo."
         '
         'btnLimpar
         '
@@ -844,7 +834,7 @@ Partial Class FormBiblia
         Me.TableLayoutPanel2.Location = New System.Drawing.Point(233, 2)
         Me.TableLayoutPanel2.Name = "TableLayoutPanel2"
         Me.TableLayoutPanel2.RowCount = 6
-        Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 70.0!))
+        Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 140.0!))
         Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30.0!))
         Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 230.0!))
@@ -863,9 +853,9 @@ Partial Class FormBiblia
         Me.TableLayoutPanel2.SetColumnSpan(Me.rtbAnteriores, 3)
         Me.rtbAnteriores.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rtbAnteriores.ForeColor = System.Drawing.SystemColors.HighlightText
-        Me.rtbAnteriores.Location = New System.Drawing.Point(18, 73)
+        Me.rtbAnteriores.Location = New System.Drawing.Point(18, 143)
         Me.rtbAnteriores.Name = "rtbAnteriores"
-        Me.rtbAnteriores.Size = New System.Drawing.Size(846, 107)
+        Me.rtbAnteriores.Size = New System.Drawing.Size(846, 72)
         Me.rtbAnteriores.TabIndex = 46
         Me.rtbAnteriores.Text = ""
         '
@@ -879,9 +869,9 @@ Partial Class FormBiblia
         Me.TableLayoutPanel2.SetColumnSpan(Me.rtbPosteriores, 3)
         Me.rtbPosteriores.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rtbPosteriores.ForeColor = System.Drawing.SystemColors.HighlightText
-        Me.rtbPosteriores.Location = New System.Drawing.Point(18, 476)
+        Me.rtbPosteriores.Location = New System.Drawing.Point(18, 511)
         Me.rtbPosteriores.Name = "rtbPosteriores"
-        Me.rtbPosteriores.Size = New System.Drawing.Size(846, 107)
+        Me.rtbPosteriores.Size = New System.Drawing.Size(846, 72)
         Me.rtbPosteriores.TabIndex = 47
         Me.rtbPosteriores.Text = ""
         '
@@ -901,7 +891,7 @@ Partial Class FormBiblia
         Me.tlpLocalizar.Controls.Add(Me.btnAdicionar, 0, 0)
         Me.tlpLocalizar.Controls.Add(Me.btnLimpar, 4, 0)
         Me.tlpLocalizar.Controls.Add(Me.btnSubstituir, 2, 0)
-        Me.tlpLocalizar.Location = New System.Drawing.Point(434, 183)
+        Me.tlpLocalizar.Location = New System.Drawing.Point(434, 218)
         Me.tlpLocalizar.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
         Me.tlpLocalizar.Name = "tlpLocalizar"
         Me.tlpLocalizar.RowCount = 1
@@ -937,7 +927,7 @@ Partial Class FormBiblia
         Me.TableLayoutPanel4.Controls.Add(Me.lblVersiculo, 9, 0)
         Me.TableLayoutPanel4.Controls.Add(Me.btnRetroceder, 5, 0)
         Me.TableLayoutPanel4.Controls.Add(Me.btnAvancarAdicionando, 3, 0)
-        Me.TableLayoutPanel4.Location = New System.Drawing.Point(18, 183)
+        Me.TableLayoutPanel4.Location = New System.Drawing.Point(18, 218)
         Me.TableLayoutPanel4.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
         Me.TableLayoutPanel4.Name = "TableLayoutPanel4"
         Me.TableLayoutPanel4.RowCount = 1
@@ -980,13 +970,36 @@ Partial Class FormBiblia
         Me.txtSelecionado.BackColor = System.Drawing.Color.FromArgb(CType(CType(187, Byte), Integer), CType(CType(187, Byte), Integer), CType(CType(202, Byte), Integer))
         Me.TableLayoutPanel2.SetColumnSpan(Me.txtSelecionado, 3)
         Me.txtSelecionado.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.txtSelecionado.Location = New System.Drawing.Point(18, 443)
+        Me.txtSelecionado.Location = New System.Drawing.Point(18, 478)
         Me.txtSelecionado.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
         Me.txtSelecionado.Multiline = True
         Me.txtSelecionado.Name = "txtSelecionado"
         Me.txtSelecionado.Size = New System.Drawing.Size(846, 30)
         Me.txtSelecionado.TabIndex = 49
         Me.txtSelecionado.Visible = False
+        '
+        'lblImagemStatus
+        '
+        Me.lblImagemStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.5!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblImagemStatus.ForeColor = System.Drawing.SystemColors.WindowFrame
+        Me.lblImagemStatus.Location = New System.Drawing.Point(6, 81)
+        Me.lblImagemStatus.Name = "lblImagemStatus"
+        Me.lblImagemStatus.Size = New System.Drawing.Size(242, 40)
+        Me.lblImagemStatus.TabIndex = 9
+        Me.lblImagemStatus.Text = "Pasta IMAGENS\Biblia\<Livro>\ - ex.: 23.jpg, 3_16.jpg, 3_1-8.jpg. Várias imagens:" &
+    " 3_16_1.jpg, 3_16_2.jpg"
+        '
+        'btnPastaImagens
+        '
+        Me.btnPastaImagens.BackColor = System.Drawing.Color.Lavender
+        Me.btnPastaImagens.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnPastaImagens.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnPastaImagens.Location = New System.Drawing.Point(455, 63)
+        Me.btnPastaImagens.Name = "btnPastaImagens"
+        Me.btnPastaImagens.Size = New System.Drawing.Size(90, 26)
+        Me.btnPastaImagens.TabIndex = 6
+        Me.btnPastaImagens.Text = "Abrir pasta"
+        Me.btnPastaImagens.UseVisualStyleBackColor = False
         '
         'FormBiblia
         '
@@ -1001,20 +1014,20 @@ Partial Class FormBiblia
         Me.TableLayoutPanel1.ResumeLayout(False)
         Me.TableLayoutPanel1.PerformLayout()
         Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox3.ResumeLayout(False)
         Me.GroupBox4.ResumeLayout(False)
         Me.GroupBox4.PerformLayout()
         CType(Me.trkZoom, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.nudTempoFoco, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.nudTempoTroca, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picImagemBiblia, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
         Me.tabPesquisa.ResumeLayout(False)
         Me.TabLocalizar.ResumeLayout(False)
         Me.TabLocalizar.PerformLayout()
         Me.TabRef.ResumeLayout(False)
-        Me.TabImagem.ResumeLayout(False)
         Me.TabHistorico.ResumeLayout(False)
+        CType(Me.nudTempoFoco, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.nudTempoTroca, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.picImagemBiblia, System.ComponentModel.ISupportInitialize).EndInit()
         Me.TableLayoutPanel2.ResumeLayout(False)
         Me.TableLayoutPanel2.PerformLayout()
         Me.tlpLocalizar.ResumeLayout(False)
@@ -1078,12 +1091,13 @@ Partial Class FormBiblia
     Friend WithEvents cboPosicaoTexto As ComboBox
     Friend WithEvents lblTempoFoco As Label
     Friend WithEvents nudTempoFoco As NumericUpDown
-    Friend WithEvents btnPastaImagens As Button
     Friend WithEvents btnRecarregarImagens As Button
     Friend WithEvents lblTempoTroca As Label
     Friend WithEvents nudTempoTroca As NumericUpDown
-    Friend WithEvents lblImagemStatus As Label
     Friend WithEvents picImagemBiblia As PictureBox
     Friend WithEvents lblImagemOrigem As Label
     Friend WithEvents btnVoltarOrigem As Button
+    Friend WithEvents GroupBox3 As GroupBox
+    Friend WithEvents lblImagemStatus As Label
+    Friend WithEvents btnPastaImagens As Button
 End Class

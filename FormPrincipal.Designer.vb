@@ -63,9 +63,9 @@ Partial Class FormPrincipal
         CType(Me.picStatusAtivada, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.picStatusPausada, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.webPrevia, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PainelMenu.SuspendLayout()
-        CType(Me.webPrevia, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label1
@@ -165,17 +165,6 @@ Partial Class FormPrincipal
         Me.PictureBox2.TabIndex = 7
         Me.PictureBox2.TabStop = False
         '
-        'webPrevia
-        '
-        Me.webPrevia.AllowExternalDrop = False
-        Me.webPrevia.CreationProperties = Nothing
-        Me.webPrevia.DefaultBackgroundColor = System.Drawing.Color.Black
-        Me.webPrevia.Location = New System.Drawing.Point(6, 77)
-        Me.webPrevia.Name = "webPrevia"
-        Me.webPrevia.Size = New System.Drawing.Size(410, 224)
-        Me.webPrevia.TabIndex = 30
-        Me.webPrevia.ZoomFactor = 1.0R
-        '
         'rbFechada
         '
         Me.rbFechada.AutoSize = True
@@ -187,6 +176,17 @@ Partial Class FormPrincipal
         Me.rbFechada.TabIndex = 8
         Me.rbFechada.Text = "Fechada"
         Me.rbFechada.UseVisualStyleBackColor = False
+        '
+        'webPrevia
+        '
+        Me.webPrevia.AllowExternalDrop = False
+        Me.webPrevia.CreationProperties = Nothing
+        Me.webPrevia.DefaultBackgroundColor = System.Drawing.Color.Black
+        Me.webPrevia.Location = New System.Drawing.Point(6, 77)
+        Me.webPrevia.Name = "webPrevia"
+        Me.webPrevia.Size = New System.Drawing.Size(410, 224)
+        Me.webPrevia.TabIndex = 30
+        Me.webPrevia.ZoomFactor = 1.0R
         '
         'rbNeutra
         '
@@ -326,9 +326,9 @@ Partial Class FormPrincipal
         Me.chkAudioVideo.BackColor = System.Drawing.Color.Transparent
         Me.chkAudioVideo.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.chkAudioVideo.Enabled = False
-        Me.chkAudioVideo.Location = New System.Drawing.Point(183, 135)
+        Me.chkAudioVideo.Location = New System.Drawing.Point(169, 135)
         Me.chkAudioVideo.Name = "chkAudioVideo"
-        Me.chkAudioVideo.Size = New System.Drawing.Size(92, 18)
+        Me.chkAudioVideo.Size = New System.Drawing.Size(59, 18)
         Me.chkAudioVideo.TabIndex = 17
         Me.chkAudioVideo.UseVisualStyleBackColor = False
         '
@@ -337,7 +337,7 @@ Partial Class FormPrincipal
         Me.chkImagens.BackColor = System.Drawing.Color.Transparent
         Me.chkImagens.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.chkImagens.Enabled = False
-        Me.chkImagens.Location = New System.Drawing.Point(122, 135)
+        Me.chkImagens.Location = New System.Drawing.Point(105, 135)
         Me.chkImagens.Name = "chkImagens"
         Me.chkImagens.Size = New System.Drawing.Size(55, 18)
         Me.chkImagens.TabIndex = 16
@@ -348,40 +348,40 @@ Partial Class FormPrincipal
         Me.chkBiblia.BackColor = System.Drawing.Color.Transparent
         Me.chkBiblia.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.chkBiblia.Enabled = False
-        Me.chkBiblia.Location = New System.Drawing.Point(343, 135)
+        Me.chkBiblia.Location = New System.Drawing.Point(294, 135)
         Me.chkBiblia.Name = "chkBiblia"
         Me.chkBiblia.Size = New System.Drawing.Size(50, 18)
         Me.chkBiblia.TabIndex = 15
         Me.chkBiblia.UseVisualStyleBackColor = False
-        '
-        'chkInternet
-        '
-        Me.chkInternet.BackColor = System.Drawing.Color.Transparent
-        Me.chkInternet.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.chkInternet.Enabled = False
-        Me.chkInternet.Location = New System.Drawing.Point(2, 135)
-        Me.chkInternet.Name = "chkInternet"
-        Me.chkInternet.Size = New System.Drawing.Size(55, 18)
-        Me.chkInternet.TabIndex = 19
-        Me.chkInternet.UseVisualStyleBackColor = False
         '
         'chkHarpa
         '
         Me.chkHarpa.BackColor = System.Drawing.Color.Transparent
         Me.chkHarpa.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.chkHarpa.Enabled = False
-        Me.chkHarpa.Location = New System.Drawing.Point(285, 135)
+        Me.chkHarpa.Location = New System.Drawing.Point(236, 135)
         Me.chkHarpa.Name = "chkHarpa"
         Me.chkHarpa.Size = New System.Drawing.Size(50, 18)
         Me.chkHarpa.TabIndex = 14
         Me.chkHarpa.UseVisualStyleBackColor = False
+        '
+        'chkInternet
+        '
+        Me.chkInternet.BackColor = System.Drawing.Color.Transparent
+        Me.chkInternet.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.chkInternet.Enabled = False
+        Me.chkInternet.Location = New System.Drawing.Point(352, 135)
+        Me.chkInternet.Name = "chkInternet"
+        Me.chkInternet.Size = New System.Drawing.Size(55, 18)
+        Me.chkInternet.TabIndex = 19
+        Me.chkInternet.UseVisualStyleBackColor = False
         '
         'chkFundo
         '
         Me.chkFundo.BackColor = System.Drawing.Color.Transparent
         Me.chkFundo.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.chkFundo.Enabled = False
-        Me.chkFundo.Location = New System.Drawing.Point(59, 135)
+        Me.chkFundo.Location = New System.Drawing.Point(42, 135)
         Me.chkFundo.Name = "chkFundo"
         Me.chkFundo.Size = New System.Drawing.Size(54, 18)
         Me.chkFundo.TabIndex = 13
@@ -432,11 +432,11 @@ Partial Class FormPrincipal
         Me.btnAudioVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnAudioVideo.ForeColor = System.Drawing.SystemColors.Window
         Me.btnAudioVideo.Image = CType(resources.GetObject("btnAudioVideo.Image"), System.Drawing.Image)
-        Me.btnAudioVideo.Location = New System.Drawing.Point(183, 61)
+        Me.btnAudioVideo.Location = New System.Drawing.Point(168, 61)
         Me.btnAudioVideo.Name = "btnAudioVideo"
-        Me.btnAudioVideo.Size = New System.Drawing.Size(92, 72)
+        Me.btnAudioVideo.Size = New System.Drawing.Size(59, 72)
         Me.btnAudioVideo.TabIndex = 10
-        Me.btnAudioVideo.Text = "Audio/Imagem" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Vídeos"
+        Me.btnAudioVideo.Text = "Audio/" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Vídeos"
         Me.btnAudioVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage
         Me.btnAudioVideo.UseVisualStyleBackColor = False
         '
@@ -449,7 +449,7 @@ Partial Class FormPrincipal
         Me.btnImagens.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnImagens.ForeColor = System.Drawing.SystemColors.Window
         Me.btnImagens.Image = CType(resources.GetObject("btnImagens.Image"), System.Drawing.Image)
-        Me.btnImagens.Location = New System.Drawing.Point(122, 73)
+        Me.btnImagens.Location = New System.Drawing.Point(104, 73)
         Me.btnImagens.Name = "btnImagens"
         Me.btnImagens.Size = New System.Drawing.Size(55, 60)
         Me.btnImagens.TabIndex = 9
@@ -466,30 +466,13 @@ Partial Class FormPrincipal
         Me.btnBiblia.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBiblia.ForeColor = System.Drawing.SystemColors.Window
         Me.btnBiblia.Image = CType(resources.GetObject("btnBiblia.Image"), System.Drawing.Image)
-        Me.btnBiblia.Location = New System.Drawing.Point(343, 73)
+        Me.btnBiblia.Location = New System.Drawing.Point(292, 73)
         Me.btnBiblia.Name = "btnBiblia"
         Me.btnBiblia.Size = New System.Drawing.Size(50, 60)
         Me.btnBiblia.TabIndex = 8
         Me.btnBiblia.Text = " Bíblia"
         Me.btnBiblia.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage
         Me.btnBiblia.UseVisualStyleBackColor = False
-        '
-        'btnInternet
-        '
-        Me.btnInternet.BackColor = System.Drawing.Color.Transparent
-        Me.btnInternet.FlatAppearance.BorderSize = 0
-        Me.btnInternet.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue
-        Me.btnInternet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkSlateBlue
-        Me.btnInternet.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnInternet.ForeColor = System.Drawing.SystemColors.Window
-        Me.btnInternet.Image = CType(resources.GetObject("btnInternet.Image"), System.Drawing.Image)
-        Me.btnInternet.Location = New System.Drawing.Point(2, 73)
-        Me.btnInternet.Name = "btnInternet"
-        Me.btnInternet.Size = New System.Drawing.Size(55, 60)
-        Me.btnInternet.TabIndex = 18
-        Me.btnInternet.Text = "Internet"
-        Me.btnInternet.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage
-        Me.btnInternet.UseVisualStyleBackColor = False
         '
         'btnHarpa
         '
@@ -500,13 +483,30 @@ Partial Class FormPrincipal
         Me.btnHarpa.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnHarpa.ForeColor = System.Drawing.SystemColors.Window
         Me.btnHarpa.Image = CType(resources.GetObject("btnHarpa.Image"), System.Drawing.Image)
-        Me.btnHarpa.Location = New System.Drawing.Point(285, 73)
+        Me.btnHarpa.Location = New System.Drawing.Point(235, 73)
         Me.btnHarpa.Name = "btnHarpa"
         Me.btnHarpa.Size = New System.Drawing.Size(50, 60)
         Me.btnHarpa.TabIndex = 7
         Me.btnHarpa.Text = "Harpa"
         Me.btnHarpa.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage
         Me.btnHarpa.UseVisualStyleBackColor = False
+        '
+        'btnInternet
+        '
+        Me.btnInternet.BackColor = System.Drawing.Color.Transparent
+        Me.btnInternet.FlatAppearance.BorderSize = 0
+        Me.btnInternet.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue
+        Me.btnInternet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkSlateBlue
+        Me.btnInternet.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnInternet.ForeColor = System.Drawing.SystemColors.Window
+        Me.btnInternet.Image = CType(resources.GetObject("btnInternet.Image"), System.Drawing.Image)
+        Me.btnInternet.Location = New System.Drawing.Point(351, 71)
+        Me.btnInternet.Name = "btnInternet"
+        Me.btnInternet.Size = New System.Drawing.Size(55, 60)
+        Me.btnInternet.TabIndex = 18
+        Me.btnInternet.Text = "Internet"
+        Me.btnInternet.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage
+        Me.btnInternet.UseVisualStyleBackColor = False
         '
         'btnFundo
         '
@@ -517,7 +517,7 @@ Partial Class FormPrincipal
         Me.btnFundo.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnFundo.ForeColor = System.Drawing.SystemColors.Window
         Me.btnFundo.Image = CType(resources.GetObject("btnFundo.Image"), System.Drawing.Image)
-        Me.btnFundo.Location = New System.Drawing.Point(59, 73)
+        Me.btnFundo.Location = New System.Drawing.Point(41, 73)
         Me.btnFundo.Name = "btnFundo"
         Me.btnFundo.Size = New System.Drawing.Size(54, 60)
         Me.btnFundo.TabIndex = 6
@@ -531,18 +531,18 @@ Partial Class FormPrincipal
         Me.PainelControle.Dock = System.Windows.Forms.DockStyle.Fill
         Me.PainelControle.Location = New System.Drawing.Point(436, 0)
         Me.PainelControle.Name = "PainelControle"
-        Me.PainelControle.Size = New System.Drawing.Size(758, 621)
+        Me.PainelControle.Size = New System.Drawing.Size(796, 621)
         Me.PainelControle.TabIndex = 2
         '
         'FormPrincipal
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1194, 621)
+        Me.ClientSize = New System.Drawing.Size(1232, 621)
         Me.Controls.Add(Me.PainelControle)
         Me.Controls.Add(Me.PainelMenu)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.MinimumSize = New System.Drawing.Size(1210, 660)
+        Me.MinimumSize = New System.Drawing.Size(1248, 660)
         Me.Name = "FormPrincipal"
         Me.Text = "Projection Manager"
         Me.GroupBox1.ResumeLayout(False)
@@ -551,10 +551,10 @@ Partial Class FormPrincipal
         CType(Me.picStatusAtivada, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.picStatusPausada, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.webPrevia, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PainelMenu.ResumeLayout(False)
         Me.PainelMenu.PerformLayout()
-        CType(Me.webPrevia, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
