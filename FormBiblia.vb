@@ -425,6 +425,17 @@ Public Class FormBiblia
     End Function
 
     'Duplo clique: vai até o versículo referenciado
+    'Duplo clique em Localizar ou Histórico: vai até o versículo (como o botão Substituir)
+    Private Sub lstResultadosHistorico_DoubleClick(sender As Object, e As EventArgs) Handles lstResultados.DoubleClick, lstHistorico.DoubleClick
+        Dim Lista As ListBox = DirectCast(sender, ListBox)
+        If Lista.SelectedIndex < 0 Then Exit Sub
+        Dim Ref() As String = Lista.Text.Split(";"c) 'Livro;Cap;Ver;texto
+        Dim Cap As Integer, Ver As Integer
+        If Ref.Length < 3 OrElse Not Integer.TryParse(Ref(1), Cap) OrElse Not Integer.TryParse(Ref(2), Ver) Then Exit Sub
+        IrParaVersiculo(Ref(0), Cap, Ver)
+        txtSelecionado.Text = Lista.Text
+    End Sub
+
     Private Sub lstReferencias_DoubleClick(sender As Object, e As EventArgs) Handles lstReferencias.DoubleClick
         Dim R As ReferenciaBiblica = ReferenciaSelecionada()
         If R Is Nothing Then Exit Sub

@@ -61,7 +61,6 @@ Partial Class FormBiblia
         Me.lstReferencias = New System.Windows.Forms.ListBox()
         Me.TabHistorico = New System.Windows.Forms.TabPage()
         Me.lstHistorico = New System.Windows.Forms.ListBox()
-        Me.TabImagem = New System.Windows.Forms.TabPage()
         Me.lblModoImagem = New System.Windows.Forms.Label()
         Me.cboModoImagem = New System.Windows.Forms.ComboBox()
         Me.lblPosicaoTexto = New System.Windows.Forms.Label()
@@ -475,7 +474,6 @@ Partial Class FormBiblia
         Me.tabPesquisa.Controls.Add(Me.TabLocalizar)
         Me.tabPesquisa.Controls.Add(Me.TabRef)
         Me.tabPesquisa.Controls.Add(Me.TabHistorico)
-        Me.tabPesquisa.Controls.Add(Me.TabImagem)
         Me.tabPesquisa.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.tabPesquisa.Location = New System.Drawing.Point(434, 251)
         Me.tabPesquisa.Name = "tabPesquisa"
@@ -626,15 +624,6 @@ Partial Class FormBiblia
         Me.lstHistorico.Name = "lstHistorico"
         Me.lstHistorico.Size = New System.Drawing.Size(416, 184)
         Me.lstHistorico.TabIndex = 44
-        '
-        'TabImagem
-        '
-        Me.TabImagem.BackColor = System.Drawing.Color.FromArgb(CType(CType(187, Byte), Integer), CType(CType(187, Byte), Integer), CType(CType(202, Byte), Integer))
-        Me.TabImagem.Location = New System.Drawing.Point(4, 22)
-        Me.TabImagem.Name = "TabImagem"
-        Me.TabImagem.Size = New System.Drawing.Size(422, 198)
-        Me.TabImagem.TabIndex = 3
-        Me.TabImagem.Text = "Imagem"
         '
         'lblModoImagem
         '
@@ -1084,7 +1073,6 @@ Partial Class FormBiblia
     Friend WithEvents TabRef As TabPage
     Friend WithEvents lstReferencias As ListBox
     Friend WithEvents lblCreditoRef As Label
-    Friend WithEvents TabImagem As TabPage
     Friend WithEvents lblModoImagem As Label
     Friend WithEvents cboModoImagem As ComboBox
     Friend WithEvents lblPosicaoTexto As Label
