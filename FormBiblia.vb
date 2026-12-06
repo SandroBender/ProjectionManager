@@ -96,11 +96,21 @@ Public Class FormBiblia
     End Sub
 
     Private Sub lstVersiculos_Click(sender As Object, e As EventArgs) Handles lstVersiculos.Click 'Selecionar versículo(adicionar no histórico)
-        If lstVersiculos.SelectedIndex > -1 Then
-            ResultadoVer(Cap:=lstCapitulos.SelectedIndex + 1, Ver:=lstVersiculos.SelectedIndex + 1)
-            lstHistorico.Items.Add(lstLivros.GetItemText(lstLivros.Text) & ";" & lstCapitulos.SelectedIndex + 1 & ";" & lstVersiculos.SelectedIndex + 1 & ";" & ResultVers)
-        End If
+        AdicionarAoHistorico()
     End Sub
+
+    'Põe o versículo selecionado no "Histórico de seleção" (Livro;Cap;Ver;texto)
+    Private Sub AdicionarAoHistorico()
+        If lstVersiculos.SelectedIndex < 0 OrElse lstCapitulos.SelectedIndex < 0 Then Exit Sub
+        ResultadoVer(Cap:=lstCapitulos.SelectedIndex + 1, Ver:=lstVersiculos.SelectedIndex + 1)
+        lstHistorico.Items.Add(lstLivros.GetItemText(lstLivros.Text) & ";" & lstCapitulos.SelectedIndex + 1 & ";" & lstVersiculos.SelectedIndex + 1 & ";" & ResultVers)
+    End Sub
+
+    'Verdadeiro se a Bíblia está no versículo pedido (pode não existir na versão aberta)
+    Private Function NoVersiculo(LivroAlvo As String, Cap As Integer, Ver As Integer) As Boolean
+        Return LivroAlvo.Equals(lstLivros.GetItemText(lstLivros.SelectedItem), StringComparison.OrdinalIgnoreCase) AndAlso
+               lstCapitulos.SelectedIndex + 1 = Cap AndAlso lstVersiculos.SelectedIndex + 1 = Ver
+    End Function
 
     Private Sub lstVersiculos_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lstVersiculos.SelectedIndexChanged 'Selecionar versículo
         Resultado()
@@ -425,11 +435,24 @@ Public Class FormBiblia
     End Function
 
     'Duplo clique: vai até o versículo referenciado
+    'Duplo clique em Localizar ou Histórico: vai até o versículo (como o botão Substituir)
+    Private Sub lstResultadosHistorico_DoubleClick(sender As Object, e As EventArgs) Handles lstResultados.DoubleClick, lstHistorico.DoubleClick
+        Dim Lista As ListBox = DirectCast(sender, ListBox)
+        If Lista.SelectedIndex < 0 Then Exit Sub
+        Dim Ref() As String = Lista.Text.Split(";"c) 'Livro;Cap;Ver;texto
+        Dim Cap As Integer, Ver As Integer
+        If Ref.Length < 3 OrElse Not Integer.TryParse(Ref(1), Cap) OrElse Not Integer.TryParse(Ref(2), Ver) Then Exit Sub
+        IrParaVersiculo(Ref(0), Cap, Ver)
+        txtSelecionado.Text = Lista.Text
+        If Lista Is lstResultados AndAlso NoVersiculo(Ref(0), Cap, Ver) Then AdicionarAoHistorico() 'do próprio Histórico não repete
+    End Sub
+
     Private Sub lstReferencias_DoubleClick(sender As Object, e As EventArgs) Handles lstReferencias.DoubleClick
         Dim R As ReferenciaBiblica = ReferenciaSelecionada()
         If R Is Nothing Then Exit Sub
         GuardarOrigem()
         IrParaVersiculo(R.Livro, R.Cap, R.Ver)
+        If NoVersiculo(R.Livro, R.Cap, R.Ver) Then AdicionarAoHistorico()
     End Sub
 
     '---- Voltar ao versículo de origem (pilha: dá para voltar passo a passo numa sequência de referências) ----
