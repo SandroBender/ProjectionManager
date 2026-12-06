@@ -15,6 +15,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:#fff
 #caixa.topo{top:5%;transform:translateY(0)}
 #caixa.centro{top:50%;transform:translateY(-50%)}
 #caixa.baixo{top:95%;transform:translateY(-100%)}
+/* Fundo nítido: contorno escuro em volta das letras (sem faixa), para ler sobre imagem clara */
+#caixa.contorno{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 0 14px rgba(0,0,0,.95)}
 #caixa.faixa{background-color:rgba(0,0,0,.6);padding:.35em .8em}
 #ref{font-size:.55em;opacity:.85;margin-bottom:.35em}
 #ref:empty{display:none}
@@ -59,17 +61,19 @@ function sequencia(lista,segundos){
   var i=lista.indexOf(urlAtual); if(i<0) i=0;
   timerTroca=setInterval(function(){ i=(i+1)%lista.length; trocarImagem(lista[i]); }, Math.max(2,segundos)*1000);
 }
-// d: {referencia, texto, imagens: [url...], modo: 'sem'|'foco'|'esmaecido', posicao: 'topo'|'centro'|'baixo', tempo, troca (s), fonte (pt)}
+// d: {referencia, texto, imagens: [url...], modo: 'sem'|'foco'|'esmaecido'|'nitido', posicao: 'topo'|'centro'|'baixo', tempo, troca (s), fonte (pt)}
 function mostrar(d){
   clearTimeout(timerFoco); clearInterval(timerTroca);
   var c=q('caixa'), lista=(d.modo==='sem')?[]:(d.imagens||[]).filter(function(u){return !!u});
   q('ref').textContent=d.referencia||''; q('texto').textContent=d.texto||'';
   // versículo novo aparece na hora, já no tamanho grande (sem animar posição/tamanho)
   c.classList.add('imediato');
-  c.className=d.posicao+' visivel imediato';
-  c.style.fontSize=tamanho(d.fonte,.86)+'pt';
+  var nitido=d.modo==='nitido';
+  // Fundo nítido: tamanho do zoom (sem ajuste automático) e contorno escuro nas letras
+  c.className=d.posicao+(nitido?' contorno':'')+' visivel imediato';
+  c.style.fontSize=(nitido?d.fonte:tamanho(d.fonte,.86))+'pt';
   void c.offsetHeight; c.classList.remove('imediato');
-  escurecer(lista.length>0);
+  escurecer(lista.length>0&&!nitido);
   trocarImagem(lista.length?lista[0]:'');
   if(!lista.length) return;
   if(d.modo==='foco'){

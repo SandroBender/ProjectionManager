@@ -17,6 +17,7 @@ Public Module SlideBiblia
         Select Case My.Settings.BibliaModoImagem
             Case "Foco alternado" : Return "foco"
             Case "Fundo esmaecido" : Return "esmaecido"
+            Case "Fundo nítido" : Return "nitido"
             Case Else : Return "sem"
         End Select
     End Function

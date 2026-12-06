@@ -330,10 +330,10 @@ Public Class FormBiblia
     Private OpcoesProntas As Boolean 'False enquanto a tela é criada/carregada (os eventos não podem gravar nada)
 
     Private Sub CarregarOpcoesImagem()
-        cboModoImagem.Items.AddRange({"Sem imagem", "Foco alternado", "Fundo esmaecido"})
+        cboModoImagem.Items.AddRange({"Fundo nítido", "Fundo esmaecido", "Foco alternado", "Sem imagem"})
         cboPosicaoTexto.Items.AddRange({"Topo", "Centro", "Embaixo"})
         cboModoImagem.SelectedItem = My.Settings.BibliaModoImagem
-        If cboModoImagem.SelectedIndex < 0 Then cboModoImagem.SelectedIndex = 1
+        If cboModoImagem.SelectedIndex < 0 Then cboModoImagem.SelectedItem = "Foco alternado"
         cboPosicaoTexto.SelectedItem = My.Settings.BibliaPosicaoTexto
         If cboPosicaoTexto.SelectedIndex < 0 Then cboPosicaoTexto.SelectedIndex = 1
         nudTempoFoco.Value = Math.Max(nudTempoFoco.Minimum, Math.Min(nudTempoFoco.Maximum, My.Settings.BibliaTempoFoco))
