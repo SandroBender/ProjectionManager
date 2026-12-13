@@ -1,10 +1,10 @@
 ﻿Imports System.Runtime.InteropServices
 
 'Posiciona a janela de projeção em pixels reais do monitor.
-'O programa não declara suporte a escala (DPI), então o Windows "finge" os tamanhos dos monitores conforme a
-'escala do monitor principal (125%, 150%...). Se o projetor usa outra escala, a janela ficava menor (ou maior)
-'que o telão. Aqui só a janela de projeção é criada "ciente da escala de cada monitor" (Windows 10 1607 ou mais
-'novo); as demais telas continuam como sempre. Em Windows mais antigos fica o comportamento anterior.
+'Sem suporte a escala (DPI), o Windows "fingia" os tamanhos dos monitores conforme a escala do monitor principal
+'(125%, 150%...) e, se o projetor usava outra escala, a janela ficava menor (ou maior) que o telão.
+'O programa agora é "ciente da escala de cada monitor" (DpiAwareness=PerMonitorV2 no App.config + app.manifest);
+'aqui a posição e a escala são lidas direto do Windows. Em Windows antigos fica o comportamento anterior.
 Public Module TelaProjecao
 
     Private ReadOnly ContextoPorMonitorV2 As New IntPtr(-4) 'DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2
@@ -107,32 +107,6 @@ Public Module TelaProjecao
                                                   End Sub) Then Exit Sub
         FormApresentar.Bounds = Tela.Bounds 'Windows antigo: como era antes
         FormApresentar.Show()
-    End Sub
-
-    '---- Navegador dentro da janela de projeção ----
-    'O WebView2 cria suas janelas internas só quando termina de iniciar (de forma assíncrona). O Windows não deixa
-    'criar essas janelas no modo antigo dentro de uma janela "por monitor" (erro 0x8007139F). Por isso, enquanto um
-    'navegador do telão inicia, esta linha de execução fica no modo por monitor (contador para inícios simultâneos).
-    Private Iniciando As Integer
-    Private ContextoAntes As IntPtr
-
-    Public Sub EntrarModoProjecao()
-        Iniciando += 1
-        If Iniciando > 1 Then Exit Sub
-        Try
-            ContextoAntes = SetThreadDpiAwarenessContext(ContextoPorMonitorV2)
-            If ContextoAntes = IntPtr.Zero Then ContextoAntes = SetThreadDpiAwarenessContext(ContextoPorMonitor)
-        Catch ex As EntryPointNotFoundException
-            ContextoAntes = IntPtr.Zero
-        End Try
-    End Sub
-
-    Public Sub SairModoProjecao()
-        If Iniciando = 0 Then Exit Sub
-        Iniciando -= 1
-        If Iniciando > 0 OrElse ContextoAntes = IntPtr.Zero Then Exit Sub
-        SetThreadDpiAwarenessContext(ContextoAntes)
-        ContextoAntes = IntPtr.Zero
     End Sub
 
     'Cria controles da janela de projeção (ex.: navegador da Internet) no mesmo modo da janela

@@ -13,7 +13,6 @@ Public Module Navegador
     Private ReadOnly PastaDados As String = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ProjectionManager")
     Private AmbienteTask As Task(Of CoreWebView2Environment)
     Private ReadOnly Preparando As New Dictionary(Of WebView2, Task(Of Boolean))
-    Private ReadOnly FilaInicio As New Threading.SemaphoreSlim(1, 1)
 
     'Um único ambiente para todos os navegadores (precisam ter as mesmas opções)
     Private Function Ambiente() As Task(Of CoreWebView2Environment)
@@ -38,20 +37,7 @@ Public Module Navegador
 
     Private Async Function IniciarNavegador(Nav As WebView2) As Task(Of Boolean)
         Try
-            Dim Amb As CoreWebView2Environment = Await Ambiente()
-            'um navegador inicia por vez: o do telão precisa do modo de escala da janela de projeção (TelaProjecao)
-            'e os demais do modo normal, e o modo vale para tudo o que roda enquanto um deles inicia
-            Await FilaInicio.WaitAsync()
-            Dim NoTelao As Boolean = False
-            Try
-                If Nav.IsDisposed Then Return False
-                NoTelao = TypeOf Nav.FindForm() Is FormApresentar
-                If NoTelao Then EntrarModoProjecao()
-                Await Nav.EnsureCoreWebView2Async(Amb)
-            Finally
-                If NoTelao Then SairModoProjecao()
-                FilaInicio.Release()
-            End Try
+            Await Nav.EnsureCoreWebView2Async(Await Ambiente())
             'Página local que incorpora o player do YouTube
             Dim PastaWeb As String = Path.Combine(PastaDados, "web")
             Directory.CreateDirectory(PastaWeb)
