@@ -258,14 +258,9 @@ Public Module Projecao
         Executar(FormPrincipal.webPrevia, EnderecoPrevia, "definirTela(" & TamanhoTela.Width & "," & TamanhoTela.Height & ");" & Script)
     End Sub
 
-    'Tamanho do monitor de projeção escolhido (ou 1920x1080 se ainda não houver)
+    'Tamanho da página no monitor de projeção escolhido (o mesmo que a página tem no telão)
     Private Function TamanhoTela() As Size
-        Try
-            Dim IM As Integer = CInt(Mid(FormPrincipal.ComboMonitor.Text, 1, 1))
-            If IM >= 0 AndAlso IM < Screen.AllScreens.Length Then Return Screen.AllScreens(IM).Bounds.Size
-        Catch
-        End Try
-        Return New Size(1920, 1080)
+        Return TamanhoPaginaProjecao()
     End Function
 
     Public Sub MostrarNasTelas()
