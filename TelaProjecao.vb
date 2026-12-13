@@ -1,4 +1,4 @@
-Imports System.Runtime.InteropServices
+﻿Imports System.Runtime.InteropServices
 
 'Posiciona a janela de projeção em pixels reais do monitor.
 'O programa não declara suporte a escala (DPI), então o Windows "finge" os tamanhos dos monitores conforme a
@@ -107,6 +107,32 @@ Public Module TelaProjecao
                                                   End Sub) Then Exit Sub
         FormApresentar.Bounds = Tela.Bounds 'Windows antigo: como era antes
         FormApresentar.Show()
+    End Sub
+
+    '---- Navegador dentro da janela de projeção ----
+    'O WebView2 cria suas janelas internas só quando termina de iniciar (de forma assíncrona). O Windows não deixa
+    'criar essas janelas no modo antigo dentro de uma janela "por monitor" (erro 0x8007139F). Por isso, enquanto um
+    'navegador do telão inicia, esta linha de execução fica no modo por monitor (contador para inícios simultâneos).
+    Private Iniciando As Integer
+    Private ContextoAntes As IntPtr
+
+    Public Sub EntrarModoProjecao()
+        Iniciando += 1
+        If Iniciando > 1 Then Exit Sub
+        Try
+            ContextoAntes = SetThreadDpiAwarenessContext(ContextoPorMonitorV2)
+            If ContextoAntes = IntPtr.Zero Then ContextoAntes = SetThreadDpiAwarenessContext(ContextoPorMonitor)
+        Catch ex As EntryPointNotFoundException
+            ContextoAntes = IntPtr.Zero
+        End Try
+    End Sub
+
+    Public Sub SairModoProjecao()
+        If Iniciando = 0 Then Exit Sub
+        Iniciando -= 1
+        If Iniciando > 0 OrElse ContextoAntes = IntPtr.Zero Then Exit Sub
+        SetThreadDpiAwarenessContext(ContextoAntes)
+        ContextoAntes = IntPtr.Zero
     End Sub
 
     'Cria controles da janela de projeção (ex.: navegador da Internet) no mesmo modo da janela
