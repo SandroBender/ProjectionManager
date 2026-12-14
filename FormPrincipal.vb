@@ -74,13 +74,9 @@ Public Class FormPrincipal
         End If
     End Sub
     Private Sub ComboMonitor_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboMonitor.SelectedIndexChanged
-        Dim Im As Integer
         If ComboMonitor.Text <> "" Then
             If FormApresentar.Visible = True Then FormApresentar.Close()
-            Im = Mid(ComboMonitor.Text, 1, 1)
-            FormApresentar.Bounds = Screen.AllScreens(Im).Bounds
-            FormApresentar.StartPosition = FormStartPosition.Manual
-            FormApresentar.Show()
+            AbrirProjecao() 'ocupa o monitor de projeção inteiro (em pixels reais)
         End If
     End Sub
     Private Sub btnMenu_Click(sender As Object, e As EventArgs) Handles btnFundo.Click, btnHarpa.Click, btnBiblia.Click, btnImagens.Click, btnAudioVideo.Click, btnInternet.Click
@@ -162,17 +158,17 @@ Public Class FormPrincipal
         If chkAudioVideo.Checked = True Then chkAudioVideo.BackColor = Color.SlateBlue
     End Sub
 
-    Private Sub btnSalvarImagem_Click(sender As Object, e As EventArgs) Handles btnSalvarImagem.Click 'Salvar imagem
+    Private Async Sub btnSalvarImagem_Click(sender As Object, e As EventArgs) Handles btnSalvarImagem.Click 'Salvar imagem
         If FormApresentar.Visible = True Then
             Dim Local As String = lblLocalSalvamento.Text
             Dim Nome As String = "Imagem " & DateTime.Now.ToString("dd-MM-yyyy HHmmss") & ".jpeg"
-            Dim Frm As Form = FormApresentar
+            'captura o que o navegador do telão está mostrando (a página da Internet, se estiver por cima)
+            Dim Web As WebView2 = FormApresentar.webProjecao
+            If FormApresentar.TemNavegador AndAlso FormApresentar.Navegador.Visible Then Web = FormApresentar.Navegador
             Try
-                Using Img As New Bitmap(Frm.Bounds.Width, Frm.Bounds.Height) 'tamanho real da tela de projeção
-                    Using Gph As Graphics = Graphics.FromImage(Img)
-                        Gph.CopyFromScreen(Frm.Bounds.Location, Point.Empty, Img.Size)
-                    End Using
-                    Img.Save(Path.Combine(Local, Nome), Imaging.ImageFormat.Jpeg)
+                If Web.CoreWebView2 Is Nothing Then Exit Sub
+                Using Arquivo As New FileStream(Path.Combine(Local, Nome), FileMode.Create)
+                    Await Web.CoreWebView2.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Jpeg, Arquivo)
                 End Using
             Catch ex As Exception
                 MsgBox(ex.Message, vbCritical, "Salvar imagem")

@@ -409,9 +409,7 @@ Module Module1
             If FormPrincipal.rbFechada.Checked = True Then Exit Sub 'FECHADA
             If FormApresentar.Visible = False Then
                 If TelaUnica = True Then Exit Sub
-                FormApresentar.Bounds = Screen.AllScreens(IM).Bounds
-                FormApresentar.StartPosition = FormStartPosition.Manual
-                FormApresentar.Show()
+                AbrirProjecao() 'ocupa o monitor de projeção inteiro (em pixels reais)
             End If
             FormPrincipal.picStatusPausada.Visible = FormPrincipal.rbPausada.Checked
             FormPrincipal.picStatusAtivada.Visible = FormPrincipal.rbAtivada.Checked

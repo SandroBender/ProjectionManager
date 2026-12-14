@@ -8,7 +8,7 @@ Public Class FormApresentar
         Get
             If Not TemNavegador Then
                 _Navegador = New WebView2 With {.Dock = DockStyle.Fill, .Visible = False, .DefaultBackgroundColor = Color.Black}
-                Controls.Add(_Navegador)
+                CriarNaProjecao(Sub() Controls.Add(_Navegador)) 'no mesmo modo de escala da janela (TelaProjecao)
             End If
             Return _Navegador
         End Get
