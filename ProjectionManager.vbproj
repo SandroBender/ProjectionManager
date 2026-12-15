@@ -147,6 +147,7 @@
     <Compile Include="ReferenciasBiblicas.vb" />
     <Compile Include="SlideBiblia.vb" />
     <Compile Include="TelaProjecao.vb" />
+    <Compile Include="Aniversariantes.vb" />
     <Compile Include="Navegador.vb" />
     <Compile Include="Projecao.vb" />
     <Compile Include="FormInternet.Designer.vb">

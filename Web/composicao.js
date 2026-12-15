@@ -17,7 +17,20 @@ function enviarHost(msg) { if (host) host.postMessage(msg); }
 if (host && MODO === 'editor') host.addEventListener('message', e => receberHost(e.data));
 
 // ---------- documento ----------
-function novoDoc() { return { versao: 1, fundo: SOBREPOSICAO ? 'transparent' : '#000000', elementos: [] }; }
+// sobreposição: cor de fundo + opacidade (0 = totalmente transparente, deixa ver o fundo por baixo);
+// começa com transparência 0% (a cor cobre o fundo)
+function novoDoc() { return SOBREPOSICAO ? { versao: 1, fundo: '#000000', fundoOpacidade: 1, elementos: [] } : { versao: 1, fundo: '#000000', elementos: [] }; }
+// cor do palco: composições antigas usam fundo = 'transparent' ou só a cor (opaca)
+function corFundo(d) {
+  if (!d.fundo || d.fundo === 'transparent') return d.fundo === 'transparent' ? 'transparent' : '#000';
+  return d.fundoOpacidade == null ? d.fundo : rgba(d.fundo, d.fundoOpacidade);
+}
+// converte o formato antigo da sobreposição ('transparent') para cor + opacidade
+function normalizarFundo(d) {
+  if (!SOBREPOSICAO) return;
+  if (d.fundo === 'transparent' || !d.fundo) { d.fundo = '#000000'; d.fundoOpacidade = 0; }
+  else if (d.fundoOpacidade == null) d.fundoOpacidade = 1;
+}
 let doc = novoDoc();
 let seq = 1;
 const novoId = () => 'e' + Date.now().toString(36) + (seq++);
@@ -33,6 +46,36 @@ function elImagem(src, larg, alt) {
   if (larg > 0 && alt > 0) { const k = Math.min(1600 / larg, 900 / alt); w = Math.round(larg * k); h = Math.round(alt * k); }
   return { id: novoId(), tipo: 'imagem', x: Math.round((W - w) / 2), y: Math.round((H - h) / 2), w: w, h: h, rot: 0, opacidade: 1,
     src: src || '', ajuste: 'cobrir', bordaLargura: 0, bordaCor: '#ffffff', raio: 0, sombra: false };
+}
+// Aniversariantes: texto especial preenchido pelo programa com a lista da planilha (semana ou mês)
+function elAniversariantes() {
+  const e = elTexto(260, 120, '');
+  return Object.assign(e, { w: 1400, tamanho: 70, aniver: { periodo: 'parcial', deslocamento: 0, formato: 'nome-data', titulo: true },
+    tituloTexto: '', tituloTam: 1.25, colunas: 1, itens: [], arquivo: '' });
+}
+function linhaAniver(e, i) {
+  return e.aniver.formato === 'data-nome' ? i.data + '  –  ' + i.nome : i.nome + '  –  ' + i.data;
+}
+// texto simples equivalente (para quem lê só "texto")
+function textoAniver(e) {
+  const l = (e.itens || []).map(i => linhaAniver(e, i));
+  return (e.aniver.titulo && e.tituloTexto ? e.tituloTexto + '\n' : '') + (l.length ? l.join('\n') : 'Nenhum aniversariante neste período.');
+}
+function desenharAniver(t, e) {
+  t.innerHTML = '';
+  if (e.aniver.titulo && e.tituloTexto) {
+    const ti = document.createElement('div');
+    ti.className = 'ani-tit'; ti.textContent = e.tituloTexto;
+    ti.style.fontSize = (e.tituloTam || 1.25) + 'em';
+    t.appendChild(ti);
+  }
+  const l = document.createElement('div');
+  l.className = 'ani-lista';
+  l.style.columnCount = Math.max(1, e.colunas || 1);
+  const itens = e.itens || [];
+  for (const i of itens) { const d = document.createElement('div'); d.textContent = linhaAniver(e, i); l.appendChild(d); }
+  if (!itens.length) { const d = document.createElement('div'); d.className = 'ani-vazio'; d.textContent = 'Nenhum aniversariante neste período.'; l.appendChild(d); }
+  t.appendChild(l);
 }
 function elForma() {
   return { id: novoId(), tipo: 'forma', x: 0, y: 760, w: W, h: 240, rot: 0, opacidade: 0.6,
@@ -53,7 +96,7 @@ function urlImagem(src) {
 function criarPalco(d) {
   const p = document.createElement('div');
   p.className = 'palco';
-  p.style.background = d.fundo || '#000';
+  p.style.background = corFundo(d);
   for (const e of d.elementos) p.appendChild(criarEl(e));
   return p;
 }
@@ -91,7 +134,8 @@ function aplicarEl(n, e) {
     f.style.borderRadius = (e.raio || 0) + 'px';
   } else if (e.tipo === 'texto') {
     const t = filho(n, 'txt');
-    if (t.contentEditable !== 'true' && t.contentEditable !== 'plaintext-only' && t.textContent !== e.texto) t.textContent = e.texto;
+    if (e.aniver) { e.texto = textoAniver(e); desenharAniver(t, e); }
+    else if (t.contentEditable !== 'true' && t.contentEditable !== 'plaintext-only' && t.textContent !== e.texto) t.textContent = e.texto;
     t.style.fontFamily = `"${String(e.fonte).replace(/"/g, '')}", Calibri, Arial, sans-serif`;
     t.style.fontSize = e.tamanho + 'px';
     t.style.fontWeight = e.negrito ? 'bold' : 'normal';
@@ -142,7 +186,7 @@ let palco = null, camadaSel = null, escala = 1, selId = null, editandoId = null;
 let alterado = false;
 let historico = [], posHist = -1;
 let fontes = ['Calibri', 'Arial', 'Segoe UI', 'Times New Roman', 'Georgia', 'Verdana', 'Tahoma', 'Impact'];
-let referencia = null, mostrarReferencia = true, palcoRef = null; // fundo atual, só para visualizar (sobreposição)
+let referencia = null, palcoRef = null; // fundo atual, só para visualizar (sobreposição)
 const porId = id => doc.elementos.find(e => e.id === id);
 const noDe = id => palco && palco.querySelector(`.el[data-id="${id}"]`);
 const selecionado = () => porId(selId);
@@ -157,7 +201,7 @@ function montarPalco() {
   // sobreposição: o fundo atual aparece por baixo, só como referência (não é salvo junto)
   palcoRef = null;
   if (SOBREPOSICAO) {
-    palcoRef = (referencia && mostrarReferencia) ? criarPalco(referencia) : criarPalco({ fundo: '#000000', elementos: [] });
+    palcoRef = referencia ? criarPalco(referencia) : criarPalco({ fundo: '#000000', elementos: [] });
     palcoRef.classList.add('camada-ref');
     area.appendChild(palcoRef);
     palco.classList.add('transparente');
@@ -369,7 +413,7 @@ function guia(x, y) {
 // ---------- edição do texto no lugar ----------
 function entrarEdicao(id) {
   const e = porId(id);
-  if (!e || e.tipo !== 'texto') return;
+  if (!e || e.tipo !== 'texto' || e.aniver) return; // aniversariantes: o texto vem da planilha
   selecionar(id);
   editandoId = id;
   const t = noDe(id).querySelector('.txt');
@@ -443,6 +487,7 @@ function centralizar(eixo) {
 function abrirDoc(d) {
   doc = (typeof d === 'string') ? JSON.parse(d) : JSON.parse(JSON.stringify(d));
   if (!doc.elementos) doc.elementos = [];
+  normalizarFundo(doc);
   for (const e of doc.elementos) if (!e.id) e.id = novoId();
   selId = null; editandoId = null;
   montarPalco(); montarPainel(); reiniciarHistorico(); marcarAlterado(false);
@@ -488,8 +533,8 @@ function controle(obj, prop, tipo, op) {
   el.addEventListener('input', () => {
     if (tipo === 'number' && el.value === '') return;
     obj[prop] = ler();
-    if (obj === doc) { palco.style.background = doc.fundo; aoVivo(); return; }
-    atualizarEl(obj);
+    if (obj === doc) { palco.style.background = corFundo(doc); aoVivo(); return; }
+    atualizarEl(op.el || obj); // op.el: elemento dono da propriedade (ex.: opções dos aniversariantes)
     aoVivo();
   });
   el.addEventListener('change', registrar);
@@ -514,15 +559,17 @@ function montarPainel() {
     const h = document.createElement('h3'); h.textContent = SOBREPOSICAO ? 'Sobreposição' : 'Composição';
     p.appendChild(h);
     if (SOBREPOSICAO) {
-      // fundo transparente deixa ver a imagem de fundo; desmarcado, a sobreposição cobre tudo com uma cor
-      const transp = document.createElement('input'); transp.type = 'checkbox'; transp.checked = doc.fundo === 'transparent';
-      transp.onchange = () => { doc.fundo = transp.checked ? 'transparent' : '#000000'; montarPalco(); montarPainel(); registrar(); };
-      const ver = document.createElement('input'); ver.type = 'checkbox'; ver.checked = mostrarReferencia;
-      ver.onchange = () => { mostrarReferencia = ver.checked; montarPalco(); };
-      const itens = [campo('Transparente', transp)];
-      if (doc.fundo !== 'transparent') itens.push(campo('Cor de fundo', controle(doc, 'fundo', 'color')));
-      itens.push(campo('Ver o fundo', ver));
-      p.appendChild(grupo('Fundo', ...itens));
+      // transparência da cor de fundo: 100% deixa ver a imagem de fundo; 0% cobre tudo com a cor
+      normalizarFundo(doc);
+      const transp = document.createElement('input');
+      Object.assign(transp, { type: 'range', min: 0, max: 100, step: 5, value: Math.round((1 - doc.fundoOpacidade) * 100) });
+      const pct = document.createElement('span'); pct.className = 'valor'; pct.textContent = transp.value + '%';
+      const caixa = document.createElement('div'); caixa.className = 'deslizante'; caixa.append(transp, pct);
+      transp.oninput = () => { doc.fundoOpacidade = 1 - Number(transp.value) / 100; pct.textContent = transp.value + '%'; palco.style.background = corFundo(doc); aoVivo(); };
+      transp.onchange = registrar;
+      const linhaT = campo('Transparência', caixa);
+      linhaT.classList.add('larga'); // rótulo maior que os demais
+      p.appendChild(grupo('Fundo', linhaT, campo('Cor de fundo', controle(doc, 'fundo', 'color'))));
       if (!referencia) { const r = document.createElement('p'); r.className = 'dica'; r.textContent = 'Nenhum fundo enviado para a projeção ainda (aparece preto aqui).'; p.appendChild(r); }
     } else {
       p.appendChild(grupo('Tela', campo('Cor de fundo', controle(doc, 'fundo', 'color'))));
@@ -533,7 +580,7 @@ function montarPainel() {
     return;
   }
   const h = document.createElement('h3');
-  h.textContent = { texto: 'Texto', imagem: 'Imagem', forma: 'Forma' }[e.tipo];
+  h.textContent = e.aniver ? 'Aniversariantes' : { texto: 'Texto', imagem: 'Imagem', forma: 'Forma' }[e.tipo];
   p.appendChild(h);
   p.appendChild(grupo('Organizar', Object.assign(document.createElement('div'), { className: 'botoes' })));
   p.lastChild.lastChild.append(
@@ -559,9 +606,9 @@ function montarPainel() {
       b.classList.add('al'); b.classList.toggle('ativo', e.alinhamento === v);
       estilos.appendChild(b);
     }
-    const editar = botao('Editar texto', 'Ou duplo clique no texto', () => entrarEdicao(e.id));
+    const editar = e.aniver ? painelAniver(e) : grupo('Texto', botao('Editar texto', 'Ou duplo clique no texto', () => entrarEdicao(e.id)));
     p.append(
-      grupo('Texto', editar),
+      editar,
       grupo('Fonte',
         campo('Fonte', controle(e, 'fonte', 'select', { opcoes: opFontes })),
         campo('Tamanho', controle(e, 'tamanho', 'number', { min: 8, max: 600 })),
@@ -602,6 +649,34 @@ function montarPainel() {
     e.tipo === 'texto' ? document.createTextNode('') : campo('Altura', controle(e, 'h', 'number', { min: 30 })),
     campo('Rotação', controle(e, 'rot', 'number', { min: -180, max: 180 })),
     campo('Opacidade', controle(e, 'opacidade', 'range', { min: 0, max: 1, passo: 0.05 }))));
+}
+// ---------- aniversariantes ----------
+function pedirAniver(e, escolher) {
+  const a = e ? e.aniver : { periodo: 'parcial', deslocamento: 0 };
+  enviarHost({ acao: 'aniversariantes', id: e ? e.id : '', periodo: a.periodo, deslocamento: a.deslocamento, escolher: !!escolher });
+  $('#status').textContent = 'Lendo a planilha de aniversariantes…';
+}
+function painelAniver(e) {
+  const per = document.createElement('select');
+  for (const [v, t] of [['parcial:0', 'Semana parcial (até hoje)'], ['semana:0', 'Esta semana'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
+                        ['mes:0', 'Este mês'], ['mes:1', 'Próximo mês'], ['mes:-1', 'Mês passado']]) {
+    const o = document.createElement('option'); o.value = v; o.textContent = t; per.appendChild(o);
+  }
+  per.value = e.aniver.periodo + ':' + e.aniver.deslocamento;
+  per.onchange = () => { const [p, d] = per.value.split(':'); e.aniver.periodo = p; e.aniver.deslocamento = Number(d); pedirAniver(e); };
+  const botoes = Object.assign(document.createElement('div'), { className: 'botoes' });
+  botoes.append(botao('Atualizar', 'Lê a planilha de novo', () => pedirAniver(e)),
+                botao('Trocar planilha…', 'Escolher outro arquivo do Excel', () => pedirAniver(e, true)));
+  const info = document.createElement('p'); info.className = 'dica';
+  info.textContent = (e.arquivo ? 'Planilha: ' + e.arquivo + ' · ' : '') + (e.itens || []).length + ' aniversariante(s). Semana: segunda a domingo.';
+  return grupo('Aniversariantes',
+    campo('Período', per),
+    campo('Formato', controle(e.aniver, 'formato', 'select', { el: e, opcoes: [['nome-data', 'Nome – Qui-16/12'], ['data-nome', 'Qui-16/12 – Nome']] })),
+    campo('Título', controle(e.aniver, 'titulo', 'check', { el: e })),
+    campo('Tam. título', controle(e, 'tituloTam', 'number', { min: 0.5, max: 3, passo: 0.05 })),
+    campo('Colunas', controle(e, 'colunas', 'number', { min: 1, max: 4 })),
+    botoes,
+    info);
 }
 function atualizarCamposPosicao() {
   const e = selecionado();
@@ -671,6 +746,16 @@ function receberHost(m) {
     montarPalco(); if (!selId) montarPainel();
   } else if (m.tipo === 'imagens') {
     inserirImagens(m.srcs || [], m.trocar);
+  } else if (m.tipo === 'aniversariantes') {
+    if (m.cancelado) { $('#status').textContent = 'Nenhuma planilha escolhida.'; return; }
+    let e = m.id && porId(m.id);
+    const novo = !e;
+    if (novo) e = elAniversariantes();
+    e.aniver.periodo = m.periodo || e.aniver.periodo;
+    if (m.deslocamento != null) e.aniver.deslocamento = Number(m.deslocamento);
+    e.tituloTexto = m.titulo || ''; e.itens = m.itens || []; e.arquivo = m.arquivo || '';
+    if (novo) adicionar(e); else { atualizarEl(e); montarPainel(); registrar(); }
+    $('#status').textContent = 'Aniversariantes: ' + e.itens.length + ' encontrado(s).';
   } else if (m.tipo === 'ligado') {
     $('#opLigado').checked = !!m.ligado; $('#opDesligado').checked = !m.ligado;
   } else if (m.tipo === 'erro') {
@@ -691,7 +776,7 @@ function iniciarEditor() {
   area.addEventListener('pointercancel', terminarArraste);
   area.addEventListener('dblclick', ev => {
     const no = ev.target.closest('.el');
-    if (no) { if (porId(no.dataset.id).tipo === 'texto') entrarEdicao(no.dataset.id); return; }
+    if (no) { const x = porId(no.dataset.id); if (x.tipo === 'texto' && !x.aniver) entrarEdicao(no.dataset.id); return; }
     if (!palco || !palco.contains(ev.target)) return;
     const p = pontoPalco(ev), e = elTexto(0, 0, '');
     e.x = Math.round(p.x - e.w / 2); e.y = Math.round(p.y - 60);
@@ -716,6 +801,7 @@ function iniciarEditor() {
   $('#bImagem').onclick = () => enviarHost({ acao: 'escolherImagem' });
   $('#bTexto').onclick = () => { const e = elTexto(460, 440, 'Novo texto'); adicionar(e); entrarEdicao(e.id); };
   $('#bForma').onclick = () => adicionar(elForma());
+  $('#bAniver').onclick = () => pedirAniver(null);
   $('#bDesfazer').onclick = () => irHistorico(-1);
   $('#bRefazer').onclick = () => irHistorico(1);
   $('#bEnviar').onclick = () => {
