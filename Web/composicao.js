@@ -50,7 +50,7 @@ function elImagem(src, larg, alt) {
 // Aniversariantes: texto especial preenchido pelo programa com a lista da planilha (semana ou mês)
 function elAniversariantes() {
   const e = elTexto(260, 120, '');
-  return Object.assign(e, { w: 1400, tamanho: 70, aniver: { periodo: 'semana', deslocamento: 0, formato: 'nome-data', titulo: true },
+  return Object.assign(e, { w: 1400, tamanho: 70, aniver: { periodo: 'parcial', deslocamento: 0, formato: 'nome-data', titulo: true },
     tituloTexto: '', tituloTam: 1.25, colunas: 1, itens: [], arquivo: '' });
 }
 function linhaAniver(e, i) {
@@ -652,7 +652,7 @@ function montarPainel() {
 }
 // ---------- aniversariantes ----------
 function pedirAniver(e, escolher) {
-  const a = e ? e.aniver : { periodo: 'semana', deslocamento: 0 };
+  const a = e ? e.aniver : { periodo: 'parcial', deslocamento: 0 };
   enviarHost({ acao: 'aniversariantes', id: e ? e.id : '', periodo: a.periodo, deslocamento: a.deslocamento, escolher: !!escolher });
   $('#status').textContent = 'Lendo a planilha de aniversariantes…';
 }
