@@ -98,3 +98,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .ani-lista { column-gap: 1.2em; }
 .ani-lista > div { break-inside: avoid; }
 .ani-vazio { opacity: .75; font-style: italic; }
+.deslizante { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.linha.larga > span { width: auto; }
+.deslizante input { flex: 1; min-width: 0; }
+.deslizante .valor { width: 3em; text-align: right; }

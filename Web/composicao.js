@@ -17,7 +17,19 @@ function enviarHost(msg) { if (host) host.postMessage(msg); }
 if (host && MODO === 'editor') host.addEventListener('message', e => receberHost(e.data));
 
 // ---------- documento ----------
-function novoDoc() { return { versao: 1, fundo: SOBREPOSICAO ? 'transparent' : '#000000', elementos: [] }; }
+// sobreposição: cor de fundo + opacidade (0 = totalmente transparente, deixa ver o fundo por baixo)
+function novoDoc() { return SOBREPOSICAO ? { versao: 1, fundo: '#000000', fundoOpacidade: 0, elementos: [] } : { versao: 1, fundo: '#000000', elementos: [] }; }
+// cor do palco: composições antigas usam fundo = 'transparent' ou só a cor (opaca)
+function corFundo(d) {
+  if (!d.fundo || d.fundo === 'transparent') return d.fundo === 'transparent' ? 'transparent' : '#000';
+  return d.fundoOpacidade == null ? d.fundo : rgba(d.fundo, d.fundoOpacidade);
+}
+// converte o formato antigo da sobreposição ('transparent') para cor + opacidade
+function normalizarFundo(d) {
+  if (!SOBREPOSICAO) return;
+  if (d.fundo === 'transparent' || !d.fundo) { d.fundo = '#000000'; d.fundoOpacidade = 0; }
+  else if (d.fundoOpacidade == null) d.fundoOpacidade = 1;
+}
 let doc = novoDoc();
 let seq = 1;
 const novoId = () => 'e' + Date.now().toString(36) + (seq++);
@@ -83,7 +95,7 @@ function urlImagem(src) {
 function criarPalco(d) {
   const p = document.createElement('div');
   p.className = 'palco';
-  p.style.background = d.fundo || '#000';
+  p.style.background = corFundo(d);
   for (const e of d.elementos) p.appendChild(criarEl(e));
   return p;
 }
@@ -173,7 +185,7 @@ let palco = null, camadaSel = null, escala = 1, selId = null, editandoId = null;
 let alterado = false;
 let historico = [], posHist = -1;
 let fontes = ['Calibri', 'Arial', 'Segoe UI', 'Times New Roman', 'Georgia', 'Verdana', 'Tahoma', 'Impact'];
-let referencia = null, mostrarReferencia = true, palcoRef = null; // fundo atual, só para visualizar (sobreposição)
+let referencia = null, palcoRef = null; // fundo atual, só para visualizar (sobreposição)
 const porId = id => doc.elementos.find(e => e.id === id);
 const noDe = id => palco && palco.querySelector(`.el[data-id="${id}"]`);
 const selecionado = () => porId(selId);
@@ -188,7 +200,7 @@ function montarPalco() {
   // sobreposição: o fundo atual aparece por baixo, só como referência (não é salvo junto)
   palcoRef = null;
   if (SOBREPOSICAO) {
-    palcoRef = (referencia && mostrarReferencia) ? criarPalco(referencia) : criarPalco({ fundo: '#000000', elementos: [] });
+    palcoRef = referencia ? criarPalco(referencia) : criarPalco({ fundo: '#000000', elementos: [] });
     palcoRef.classList.add('camada-ref');
     area.appendChild(palcoRef);
     palco.classList.add('transparente');
@@ -474,6 +486,7 @@ function centralizar(eixo) {
 function abrirDoc(d) {
   doc = (typeof d === 'string') ? JSON.parse(d) : JSON.parse(JSON.stringify(d));
   if (!doc.elementos) doc.elementos = [];
+  normalizarFundo(doc);
   for (const e of doc.elementos) if (!e.id) e.id = novoId();
   selId = null; editandoId = null;
   montarPalco(); montarPainel(); reiniciarHistorico(); marcarAlterado(false);
@@ -519,7 +532,7 @@ function controle(obj, prop, tipo, op) {
   el.addEventListener('input', () => {
     if (tipo === 'number' && el.value === '') return;
     obj[prop] = ler();
-    if (obj === doc) { palco.style.background = doc.fundo; aoVivo(); return; }
+    if (obj === doc) { palco.style.background = corFundo(doc); aoVivo(); return; }
     atualizarEl(op.el || obj); // op.el: elemento dono da propriedade (ex.: opções dos aniversariantes)
     aoVivo();
   });
@@ -545,15 +558,17 @@ function montarPainel() {
     const h = document.createElement('h3'); h.textContent = SOBREPOSICAO ? 'Sobreposição' : 'Composição';
     p.appendChild(h);
     if (SOBREPOSICAO) {
-      // fundo transparente deixa ver a imagem de fundo; desmarcado, a sobreposição cobre tudo com uma cor
-      const transp = document.createElement('input'); transp.type = 'checkbox'; transp.checked = doc.fundo === 'transparent';
-      transp.onchange = () => { doc.fundo = transp.checked ? 'transparent' : '#000000'; montarPalco(); montarPainel(); registrar(); };
-      const ver = document.createElement('input'); ver.type = 'checkbox'; ver.checked = mostrarReferencia;
-      ver.onchange = () => { mostrarReferencia = ver.checked; montarPalco(); };
-      const itens = [campo('Transparente', transp)];
-      if (doc.fundo !== 'transparent') itens.push(campo('Cor de fundo', controle(doc, 'fundo', 'color')));
-      itens.push(campo('Ver o fundo', ver));
-      p.appendChild(grupo('Fundo', ...itens));
+      // transparência da cor de fundo: 100% deixa ver a imagem de fundo; 0% cobre tudo com a cor
+      normalizarFundo(doc);
+      const transp = document.createElement('input');
+      Object.assign(transp, { type: 'range', min: 0, max: 100, step: 5, value: Math.round((1 - doc.fundoOpacidade) * 100) });
+      const pct = document.createElement('span'); pct.className = 'valor'; pct.textContent = transp.value + '%';
+      const caixa = document.createElement('div'); caixa.className = 'deslizante'; caixa.append(transp, pct);
+      transp.oninput = () => { doc.fundoOpacidade = 1 - Number(transp.value) / 100; pct.textContent = transp.value + '%'; palco.style.background = corFundo(doc); aoVivo(); };
+      transp.onchange = registrar;
+      const linhaT = campo('Transparência', caixa);
+      linhaT.classList.add('larga'); // rótulo maior que os demais
+      p.appendChild(grupo('Fundo', linhaT, campo('Cor de fundo', controle(doc, 'fundo', 'color'))));
       if (!referencia) { const r = document.createElement('p'); r.className = 'dica'; r.textContent = 'Nenhum fundo enviado para a projeção ainda (aparece preto aqui).'; p.appendChild(r); }
     } else {
       p.appendChild(grupo('Tela', campo('Cor de fundo', controle(doc, 'fundo', 'color'))));
