@@ -655,7 +655,7 @@ function painelAniver(e) {
   info.textContent = (e.arquivo ? 'Planilha: ' + e.arquivo + ' · ' : '') + (e.itens || []).length + ' aniversariante(s). Semana: segunda a domingo.';
   return grupo('Aniversariantes',
     campo('Período', per),
-    campo('Formato', controle(e.aniver, 'formato', 'select', { el: e, opcoes: [['nome-data', 'Nome – dia/mês'], ['data-nome', 'Dia/mês – Nome']] })),
+    campo('Formato', controle(e.aniver, 'formato', 'select', { el: e, opcoes: [['nome-data', 'Nome – Qui-16/12'], ['data-nome', 'Qui-16/12 – Nome']] })),
     campo('Título', controle(e.aniver, 'titulo', 'check', { el: e })),
     campo('Tam. título', controle(e, 'tituloTam', 'number', { min: 0.5, max: 3, passo: 0.05 })),
     campo('Colunas', controle(e, 'colunas', 'number', { min: 1, max: 4 })),

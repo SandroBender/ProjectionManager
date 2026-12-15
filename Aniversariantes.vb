@@ -90,6 +90,8 @@ Public Module Aniversariantes
         End If
     End Sub
 
+    Private ReadOnly DiasSemana() As String = {"Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"}
+
     'Quem faz aniversário entre Inicio e Fim, na ordem dos dias (29/02 cai em 28/02 nos anos que não são bissextos)
     Public Function DoPeriodo(Pessoas As List(Of Pessoa), Inicio As Date, Fim As Date) As List(Of Dictionary(Of String, Object))
         Dim R As New List(Of Dictionary(Of String, Object))
@@ -100,7 +102,7 @@ Public Module Aniversariantes
                                                   (p.Nascimento.Month = 2 AndAlso p.Nascimento.Day = 29 AndAlso D.Month = 2 AndAlso D.Day = 28 AndAlso Not Date.IsLeapYear(D.Year))).
                                OrderBy(Function(p) p.Nome, StringComparer.Create(Br, True))
             For Each P As Pessoa In DoDia
-                R.Add(New Dictionary(Of String, Object) From {{"nome", P.Nome}, {"data", D.ToString("dd/MM")}})
+                R.Add(New Dictionary(Of String, Object) From {{"nome", P.Nome}, {"data", DiasSemana(CInt(D.DayOfWeek)) & "-" & D.ToString("dd/MM")}})
             Next
             Dia = Dia.AddDays(1)
         End While
