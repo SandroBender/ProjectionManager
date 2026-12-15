@@ -37,7 +37,7 @@ function elImagem(src, larg, alt) {
 // Aniversariantes: texto especial preenchido pelo programa com a lista da planilha (semana ou mês)
 function elAniversariantes() {
   const e = elTexto(260, 120, '');
-  return Object.assign(e, { w: 1400, tamanho: 60, aniver: { periodo: 'semana', deslocamento: 0, formato: 'nome-data', titulo: true },
+  return Object.assign(e, { w: 1400, tamanho: 70, aniver: { periodo: 'semana', deslocamento: 0, formato: 'nome-data', titulo: true },
     tituloTexto: '', tituloTam: 1.25, colunas: 1, itens: [], arquivo: '' });
 }
 function linhaAniver(e, i) {
