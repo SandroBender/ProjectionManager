@@ -3,7 +3,7 @@ Imports System.Globalization
 Imports System.IO
 
 'Aniversariantes: lidos de uma planilha do Excel (colunas Nome e Data de nascimento, em qualquer ordem)
-'e mostrados na tela Imagens como um texto especial, da semana (domingo a sábado) ou do mês.
+'e mostrados na tela Imagens como um texto especial, da semana (segunda a domingo) ou do mês.
 Public Module Aniversariantes
 
     Public Class Pessoa
@@ -70,15 +70,22 @@ Public Module Aniversariantes
         Return Nothing
     End Function
 
-    'Período: "semana" (domingo a sábado) ou "mes"; Deslocamento: 0 = atual, 1 = próximo, -1 = anterior
+    'Período: "semana" (segunda a domingo), "parcial" (da segunda da semana atual até hoje) ou "mes";
+    'Deslocamento: 0 = atual, 1 = próximo, -1 = anterior (não vale para "parcial")
     Public Sub CalcularPeriodo(Tipo As String, Deslocamento As Integer, Hoje As Date, ByRef Inicio As Date, ByRef Fim As Date, ByRef Titulo As String)
         If Tipo = "mes" Then
             Inicio = New Date(Hoje.Year, Hoje.Month, 1).AddMonths(Deslocamento)
             Fim = Inicio.AddMonths(1).AddDays(-1)
             Titulo = "Aniversariantes de " & Br.TextInfo.ToTitleCase(Inicio.ToString("MMMM", Br))
         Else
-            Inicio = Hoje.Date.AddDays(-CInt(Hoje.DayOfWeek) + 7 * Deslocamento)
-            Fim = Inicio.AddDays(6)
+            Dim DesdeSegunda As Integer = (CInt(Hoje.DayOfWeek) + 6) Mod 7 'segunda = 0 ... domingo = 6
+            If Tipo = "parcial" Then
+                Inicio = Hoje.Date.AddDays(-DesdeSegunda)
+                Fim = Hoje.Date
+            Else
+                Inicio = Hoje.Date.AddDays(-DesdeSegunda + 7 * Deslocamento)
+                Fim = Inicio.AddDays(6)
+            End If
             Titulo = "Aniversariantes da semana" & vbLf & Inicio.ToString("dd/MM") & " a " & Fim.ToString("dd/MM")
         End If
     End Sub

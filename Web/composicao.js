@@ -642,7 +642,7 @@ function pedirAniver(e, escolher) {
 }
 function painelAniver(e) {
   const per = document.createElement('select');
-  for (const [v, t] of [['semana:0', 'Esta semana'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
+  for (const [v, t] of [['semana:0', 'Esta semana'], ['parcial:0', 'Semana parcial (até hoje)'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
                         ['mes:0', 'Este mês'], ['mes:1', 'Próximo mês'], ['mes:-1', 'Mês passado']]) {
     const o = document.createElement('option'); o.value = v; o.textContent = t; per.appendChild(o);
   }
@@ -652,7 +652,7 @@ function painelAniver(e) {
   botoes.append(botao('Atualizar', 'Lê a planilha de novo', () => pedirAniver(e)),
                 botao('Trocar planilha…', 'Escolher outro arquivo do Excel', () => pedirAniver(e, true)));
   const info = document.createElement('p'); info.className = 'dica';
-  info.textContent = (e.arquivo ? 'Planilha: ' + e.arquivo + ' · ' : '') + (e.itens || []).length + ' aniversariante(s). Semana: domingo a sábado.';
+  info.textContent = (e.arquivo ? 'Planilha: ' + e.arquivo + ' · ' : '') + (e.itens || []).length + ' aniversariante(s). Semana: segunda a domingo.';
   return grupo('Aniversariantes',
     campo('Período', per),
     campo('Formato', controle(e.aniver, 'formato', 'select', { el: e, opcoes: [['nome-data', 'Nome – dia/mês'], ['data-nome', 'Dia/mês – Nome']] })),
