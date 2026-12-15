@@ -17,8 +17,9 @@ function enviarHost(msg) { if (host) host.postMessage(msg); }
 if (host && MODO === 'editor') host.addEventListener('message', e => receberHost(e.data));
 
 // ---------- documento ----------
-// sobreposição: cor de fundo + opacidade (0 = totalmente transparente, deixa ver o fundo por baixo)
-function novoDoc() { return SOBREPOSICAO ? { versao: 1, fundo: '#000000', fundoOpacidade: 0, elementos: [] } : { versao: 1, fundo: '#000000', elementos: [] }; }
+// sobreposição: cor de fundo + opacidade (0 = totalmente transparente, deixa ver o fundo por baixo);
+// começa com transparência 0% (a cor cobre o fundo)
+function novoDoc() { return SOBREPOSICAO ? { versao: 1, fundo: '#000000', fundoOpacidade: 1, elementos: [] } : { versao: 1, fundo: '#000000', elementos: [] }; }
 // cor do palco: composições antigas usam fundo = 'transparent' ou só a cor (opaca)
 function corFundo(d) {
   if (!d.fundo || d.fundo === 'transparent') return d.fundo === 'transparent' ? 'transparent' : '#000';
@@ -657,7 +658,7 @@ function pedirAniver(e, escolher) {
 }
 function painelAniver(e) {
   const per = document.createElement('select');
-  for (const [v, t] of [['semana:0', 'Esta semana'], ['parcial:0', 'Semana parcial (até hoje)'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
+  for (const [v, t] of [['parcial:0', 'Semana parcial (até hoje)'], ['semana:0', 'Esta semana'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
                         ['mes:0', 'Este mês'], ['mes:1', 'Próximo mês'], ['mes:-1', 'Mês passado']]) {
     const o = document.createElement('option'); o.value = v; o.textContent = t; per.appendChild(o);
   }
