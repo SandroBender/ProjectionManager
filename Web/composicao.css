@@ -92,3 +92,9 @@ main { flex: 1; display: flex; min-height: 0; }
 .lista-textos button { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .form-nome { display: flex; gap: 6px; }
 .form-nome input { flex: 1; font: inherit; padding: 4px 6px; }
+
+/* aniversariantes (texto preenchido pela planilha) */
+.ani-tit { white-space: pre-line; margin-bottom: .35em; }
+.ani-lista { column-gap: 1.2em; }
+.ani-lista > div { break-inside: avoid; }
+.ani-vazio { opacity: .75; font-style: italic; }

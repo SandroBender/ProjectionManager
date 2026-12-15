@@ -34,6 +34,36 @@ function elImagem(src, larg, alt) {
   return { id: novoId(), tipo: 'imagem', x: Math.round((W - w) / 2), y: Math.round((H - h) / 2), w: w, h: h, rot: 0, opacidade: 1,
     src: src || '', ajuste: 'cobrir', bordaLargura: 0, bordaCor: '#ffffff', raio: 0, sombra: false };
 }
+// Aniversariantes: texto especial preenchido pelo programa com a lista da planilha (semana ou mês)
+function elAniversariantes() {
+  const e = elTexto(260, 120, '');
+  return Object.assign(e, { w: 1400, tamanho: 60, aniver: { periodo: 'semana', deslocamento: 0, formato: 'nome-data', titulo: true },
+    tituloTexto: '', tituloTam: 1.25, colunas: 1, itens: [], arquivo: '' });
+}
+function linhaAniver(e, i) {
+  return e.aniver.formato === 'data-nome' ? i.data + '  –  ' + i.nome : i.nome + '  –  ' + i.data;
+}
+// texto simples equivalente (para quem lê só "texto")
+function textoAniver(e) {
+  const l = (e.itens || []).map(i => linhaAniver(e, i));
+  return (e.aniver.titulo && e.tituloTexto ? e.tituloTexto + '\n' : '') + (l.length ? l.join('\n') : 'Nenhum aniversariante neste período.');
+}
+function desenharAniver(t, e) {
+  t.innerHTML = '';
+  if (e.aniver.titulo && e.tituloTexto) {
+    const ti = document.createElement('div');
+    ti.className = 'ani-tit'; ti.textContent = e.tituloTexto;
+    ti.style.fontSize = (e.tituloTam || 1.25) + 'em';
+    t.appendChild(ti);
+  }
+  const l = document.createElement('div');
+  l.className = 'ani-lista';
+  l.style.columnCount = Math.max(1, e.colunas || 1);
+  const itens = e.itens || [];
+  for (const i of itens) { const d = document.createElement('div'); d.textContent = linhaAniver(e, i); l.appendChild(d); }
+  if (!itens.length) { const d = document.createElement('div'); d.className = 'ani-vazio'; d.textContent = 'Nenhum aniversariante neste período.'; l.appendChild(d); }
+  t.appendChild(l);
+}
 function elForma() {
   return { id: novoId(), tipo: 'forma', x: 0, y: 760, w: W, h: 240, rot: 0, opacidade: 0.6,
     cor: '#000000', raio: 0, bordaLargura: 0, bordaCor: '#ffffff' };
@@ -91,7 +121,8 @@ function aplicarEl(n, e) {
     f.style.borderRadius = (e.raio || 0) + 'px';
   } else if (e.tipo === 'texto') {
     const t = filho(n, 'txt');
-    if (t.contentEditable !== 'true' && t.contentEditable !== 'plaintext-only' && t.textContent !== e.texto) t.textContent = e.texto;
+    if (e.aniver) { e.texto = textoAniver(e); desenharAniver(t, e); }
+    else if (t.contentEditable !== 'true' && t.contentEditable !== 'plaintext-only' && t.textContent !== e.texto) t.textContent = e.texto;
     t.style.fontFamily = `"${String(e.fonte).replace(/"/g, '')}", Calibri, Arial, sans-serif`;
     t.style.fontSize = e.tamanho + 'px';
     t.style.fontWeight = e.negrito ? 'bold' : 'normal';
@@ -369,7 +400,7 @@ function guia(x, y) {
 // ---------- edição do texto no lugar ----------
 function entrarEdicao(id) {
   const e = porId(id);
-  if (!e || e.tipo !== 'texto') return;
+  if (!e || e.tipo !== 'texto' || e.aniver) return; // aniversariantes: o texto vem da planilha
   selecionar(id);
   editandoId = id;
   const t = noDe(id).querySelector('.txt');
@@ -489,7 +520,7 @@ function controle(obj, prop, tipo, op) {
     if (tipo === 'number' && el.value === '') return;
     obj[prop] = ler();
     if (obj === doc) { palco.style.background = doc.fundo; aoVivo(); return; }
-    atualizarEl(obj);
+    atualizarEl(op.el || obj); // op.el: elemento dono da propriedade (ex.: opções dos aniversariantes)
     aoVivo();
   });
   el.addEventListener('change', registrar);
@@ -533,7 +564,7 @@ function montarPainel() {
     return;
   }
   const h = document.createElement('h3');
-  h.textContent = { texto: 'Texto', imagem: 'Imagem', forma: 'Forma' }[e.tipo];
+  h.textContent = e.aniver ? 'Aniversariantes' : { texto: 'Texto', imagem: 'Imagem', forma: 'Forma' }[e.tipo];
   p.appendChild(h);
   p.appendChild(grupo('Organizar', Object.assign(document.createElement('div'), { className: 'botoes' })));
   p.lastChild.lastChild.append(
@@ -559,9 +590,9 @@ function montarPainel() {
       b.classList.add('al'); b.classList.toggle('ativo', e.alinhamento === v);
       estilos.appendChild(b);
     }
-    const editar = botao('Editar texto', 'Ou duplo clique no texto', () => entrarEdicao(e.id));
+    const editar = e.aniver ? painelAniver(e) : grupo('Texto', botao('Editar texto', 'Ou duplo clique no texto', () => entrarEdicao(e.id)));
     p.append(
-      grupo('Texto', editar),
+      editar,
       grupo('Fonte',
         campo('Fonte', controle(e, 'fonte', 'select', { opcoes: opFontes })),
         campo('Tamanho', controle(e, 'tamanho', 'number', { min: 8, max: 600 })),
@@ -602,6 +633,34 @@ function montarPainel() {
     e.tipo === 'texto' ? document.createTextNode('') : campo('Altura', controle(e, 'h', 'number', { min: 30 })),
     campo('Rotação', controle(e, 'rot', 'number', { min: -180, max: 180 })),
     campo('Opacidade', controle(e, 'opacidade', 'range', { min: 0, max: 1, passo: 0.05 }))));
+}
+// ---------- aniversariantes ----------
+function pedirAniver(e, escolher) {
+  const a = e ? e.aniver : { periodo: 'semana', deslocamento: 0 };
+  enviarHost({ acao: 'aniversariantes', id: e ? e.id : '', periodo: a.periodo, deslocamento: a.deslocamento, escolher: !!escolher });
+  $('#status').textContent = 'Lendo a planilha de aniversariantes…';
+}
+function painelAniver(e) {
+  const per = document.createElement('select');
+  for (const [v, t] of [['semana:0', 'Esta semana'], ['semana:1', 'Próxima semana'], ['semana:-1', 'Semana passada'],
+                        ['mes:0', 'Este mês'], ['mes:1', 'Próximo mês'], ['mes:-1', 'Mês passado']]) {
+    const o = document.createElement('option'); o.value = v; o.textContent = t; per.appendChild(o);
+  }
+  per.value = e.aniver.periodo + ':' + e.aniver.deslocamento;
+  per.onchange = () => { const [p, d] = per.value.split(':'); e.aniver.periodo = p; e.aniver.deslocamento = Number(d); pedirAniver(e); };
+  const botoes = Object.assign(document.createElement('div'), { className: 'botoes' });
+  botoes.append(botao('Atualizar', 'Lê a planilha de novo', () => pedirAniver(e)),
+                botao('Trocar planilha…', 'Escolher outro arquivo do Excel', () => pedirAniver(e, true)));
+  const info = document.createElement('p'); info.className = 'dica';
+  info.textContent = (e.arquivo ? 'Planilha: ' + e.arquivo + ' · ' : '') + (e.itens || []).length + ' aniversariante(s). Semana: domingo a sábado.';
+  return grupo('Aniversariantes',
+    campo('Período', per),
+    campo('Formato', controle(e.aniver, 'formato', 'select', { el: e, opcoes: [['nome-data', 'Nome – dia/mês'], ['data-nome', 'Dia/mês – Nome']] })),
+    campo('Título', controle(e.aniver, 'titulo', 'check', { el: e })),
+    campo('Tam. título', controle(e, 'tituloTam', 'number', { min: 0.5, max: 3, passo: 0.05 })),
+    campo('Colunas', controle(e, 'colunas', 'number', { min: 1, max: 4 })),
+    botoes,
+    info);
 }
 function atualizarCamposPosicao() {
   const e = selecionado();
@@ -671,6 +730,16 @@ function receberHost(m) {
     montarPalco(); if (!selId) montarPainel();
   } else if (m.tipo === 'imagens') {
     inserirImagens(m.srcs || [], m.trocar);
+  } else if (m.tipo === 'aniversariantes') {
+    if (m.cancelado) { $('#status').textContent = 'Nenhuma planilha escolhida.'; return; }
+    let e = m.id && porId(m.id);
+    const novo = !e;
+    if (novo) e = elAniversariantes();
+    e.aniver.periodo = m.periodo || e.aniver.periodo;
+    if (m.deslocamento != null) e.aniver.deslocamento = Number(m.deslocamento);
+    e.tituloTexto = m.titulo || ''; e.itens = m.itens || []; e.arquivo = m.arquivo || '';
+    if (novo) adicionar(e); else { atualizarEl(e); montarPainel(); registrar(); }
+    $('#status').textContent = 'Aniversariantes: ' + e.itens.length + ' encontrado(s).';
   } else if (m.tipo === 'ligado') {
     $('#opLigado').checked = !!m.ligado; $('#opDesligado').checked = !m.ligado;
   } else if (m.tipo === 'erro') {
@@ -691,7 +760,7 @@ function iniciarEditor() {
   area.addEventListener('pointercancel', terminarArraste);
   area.addEventListener('dblclick', ev => {
     const no = ev.target.closest('.el');
-    if (no) { if (porId(no.dataset.id).tipo === 'texto') entrarEdicao(no.dataset.id); return; }
+    if (no) { const x = porId(no.dataset.id); if (x.tipo === 'texto' && !x.aniver) entrarEdicao(no.dataset.id); return; }
     if (!palco || !palco.contains(ev.target)) return;
     const p = pontoPalco(ev), e = elTexto(0, 0, '');
     e.x = Math.round(p.x - e.w / 2); e.y = Math.round(p.y - 60);
@@ -716,6 +785,7 @@ function iniciarEditor() {
   $('#bImagem').onclick = () => enviarHost({ acao: 'escolherImagem' });
   $('#bTexto').onclick = () => { const e = elTexto(460, 440, 'Novo texto'); adicionar(e); entrarEdicao(e.id); };
   $('#bForma').onclick = () => adicionar(elForma());
+  $('#bAniver').onclick = () => pedirAniver(null);
   $('#bDesfazer').onclick = () => irHistorico(-1);
   $('#bRefazer').onclick = () => irHistorico(1);
   $('#bEnviar').onclick = () => {

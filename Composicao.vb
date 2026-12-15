@@ -211,6 +211,35 @@ Public Module Composicao
                         Ligado = CBool(M("ligado"))
                         AtualizaApresentacao()
 
+                    Case "aniversariantes" 'tela Imagens: lista da planilha para o período escolhido
+                        Dim Arquivo As String = My.Settings.AniversariantesArquivo
+                        If Texto("escolher") = "True" OrElse Arquivo = "" OrElse Not File.Exists(Arquivo) Then
+                            Using Dlg As New OpenFileDialog With {
+                                    .Title = "Planilha de aniversariantes (colunas Nome e Data de nascimento)",
+                                    .Filter = "Planilhas do Excel|*.xlsx;*.xls;*.xlsm|Todos os arquivos|*.*",
+                                    .InitialDirectory = If(Arquivo <> "" AndAlso Directory.Exists(Path.GetDirectoryName(Arquivo)), Path.GetDirectoryName(Arquivo), LocalSystem & "\ProjectionManager")}
+                                If Dlg.ShowDialog(Dono) <> DialogResult.OK Then
+                                    Responder(New Dictionary(Of String, Object) From {{"tipo", "aniversariantes"}, {"id", Texto("id")}, {"cancelado", True}})
+                                    Exit Sub
+                                End If
+                                Arquivo = Dlg.FileName
+                            End Using
+                            My.Settings.AniversariantesArquivo = Arquivo
+                            My.Settings.Save()
+                        End If
+                        Dim R As Dictionary(Of String, Object)
+                        Try
+                            R = Aniversariantes.Montar(Arquivo, Texto("periodo"), CInt(Val(Texto("deslocamento"))))
+                        Catch ex As Exception
+                            Throw New Exception("Não foi possível ler a planilha " & Path.GetFileName(Arquivo) & "." & vbCrLf &
+                                                "Se ela estiver aberta no Excel, feche e tente de novo." & vbCrLf & vbCrLf & ex.Message)
+                        End Try
+                        R("tipo") = "aniversariantes"
+                        R("id") = Texto("id")
+                        R("periodo") = Texto("periodo")
+                        R("deslocamento") = CInt(Val(Texto("deslocamento")))
+                        Responder(R)
+
                     Case "atualizar" 'tela Fundo: cada mudança vale na hora e fica gravada
                         DocJson = Texto("docJson")
                         Ligado = CBool(M("ligado"))
