@@ -38,6 +38,7 @@ window.aplicar = async function (estado) {
   await pronta;
   tela.contentWindow.aplicar(Object.assign({}, e, { aviso: null }));
 };
+window.fotos = async function (f) { await pronta; tela.contentWindow.fotos(f); };
 window.pausar = async function () { aviso(textoAviso ? textoAviso + '  (PAUSADO)' : 'PAUSADA'); await pronta; tela.contentWindow.pausar(); };
 addEventListener('resize', encaixar);
 encaixar();

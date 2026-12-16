@@ -128,7 +128,7 @@ Public Module Composicao
                 Return If(Minha = Camada.Fundo, ComposicaoOn, SobreposicaoOn)
             End Get
             Set(Valor As Boolean)
-                If Minha = Camada.Fundo Then ComposicaoOn = Valor : FormPrincipal.chkFundo.Checked = Valor Else SobreposicaoOn = Valor : FormPrincipal.chkImagens.Checked = Valor
+                If Minha = Camada.Fundo Then ComposicaoOn = Valor : FormPrincipal.chkFundo.Checked = Valor Else SobreposicaoOn = Valor : FormPrincipal.chkImagens.Checked = Valor OrElse FotosOn
             End Set
         End Property
 
@@ -160,6 +160,13 @@ Public Module Composicao
         Private Shared Sub AvisarFundoMudou()
             For Each C As ControladorEditor In Abertos.Where(Function(x) x.Minha = Camada.Sobreposicao)
                 C.Responder(New Dictionary(Of String, Object) From {{"tipo", "referencia"}, {"referencia", If(ComposicaoJson = "", Nothing, ComposicaoJson)}})
+            Next
+        End Sub
+
+        'Apresentação de fotos: estado atual para as telas Imagens abertas
+        Public Shared Sub AvisarFotos(Estado As Dictionary(Of String, Object))
+            For Each C As ControladorEditor In Abertos.Where(Function(x) x.Minha = Camada.Sobreposicao)
+                C.Responder(Estado)
             Next
         End Sub
 
@@ -239,6 +246,26 @@ Public Module Composicao
                         R("periodo") = Texto("periodo")
                         R("deslocamento") = CInt(Val(Texto("deslocamento")))
                         Responder(R)
+
+                    '---- apresentação de fotos ----
+                    Case "fotosAbrir"
+                        CarregarSeVazio()
+                        Responder(EstadoEditor(True))
+                    Case "fotosPasta"
+                        EscolherPasta(Dono)
+                    Case "fotosOpcoes"
+                        DefinirOpcoes(DirectCast(M("opcoes"), Dictionary(Of String, Object)))
+                    Case "fotosIr"
+                        IrPara(CInt(M("indice")))
+                    Case "fotosPassar"
+                        Passar(CInt(M("passo")))
+                    Case "fotosTocar"
+                        DefinirTocando(CBool(M("tocar")))
+                    Case "fotosLigar"
+                        If CBool(M("ligado")) AndAlso Lista.Count = 0 Then
+                            Responder(New Dictionary(Of String, Object) From {{"tipo", "erro"}, {"mensagem", "Escolha primeiro uma pasta com fotos."}})
+                        End If
+                        DefinirLigado(CBool(M("ligado")))
 
                     Case "atualizar" 'tela Fundo: cada mudança vale na hora e fica gravada
                         DocJson = Texto("docJson")

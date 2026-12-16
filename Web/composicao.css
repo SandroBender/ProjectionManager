@@ -102,3 +102,22 @@ main { flex: 1; display: flex; min-height: 0; }
 .linha.larga > span { width: auto; }
 .deslizante input { flex: 1; min-width: 0; }
 .deslizante .valor { width: 3em; text-align: right; }
+
+/* ---------- apresentação de fotos ---------- */
+#fotosArea { flex: 1; overflow-y: auto; background: #6f6879; padding: 10px; position: relative; }
+#fotosGrade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.foto-mini { position: relative; aspect-ratio: 16 / 9; background: #000; border: 3px solid transparent; border-radius: 5px; overflow: hidden; cursor: pointer; }
+.foto-mini img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.foto-mini span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 4px; font-size: 10px; color: #fff; background: rgba(0,0,0,.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foto-mini:hover { border-color: #b9b0ff; }
+.foto-mini.atual { border-color: #ffd54a; box-shadow: 0 0 0 2px #000; }
+.vazio { color: #fff; text-align: center; margin-top: 40px; }
+#fotosPainel { width: 236px; overflow-y: auto; background: var(--painel); border-left: 1px solid var(--borda); padding: 8px; }
+#fotosPainel fieldset { border: 1px solid var(--borda); border-radius: 4px; margin: 0 0 8px; padding: 6px; min-width: 0; }
+#fotosPainel legend { font-weight: 600; padding: 0 3px; }
+.controles { display: flex; gap: 4px; }
+.controles button { flex: 1; font-size: 15px; padding: 4px 0; }
+.contador { margin: 6px 0 0; text-align: center; font-weight: 600; }
+.nome-foto { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.titulo-fotos { font-weight: 600; }
