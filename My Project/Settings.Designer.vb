@@ -182,6 +182,30 @@ Namespace My
                 Me("AniversariantesArquivo") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property FotosOpcoes() As String
+            Get
+                Return CType(Me("FotosOpcoes"),String)
+            End Get
+            Set
+                Me("FotosOpcoes") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property FotosPasta() As String
+            Get
+                Return CType(Me("FotosPasta"),String)
+            End Get
+            Set
+                Me("FotosPasta") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

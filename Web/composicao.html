@@ -18,6 +18,9 @@
       <button id="bLimpar" title="Remove todos os itens (Ctrl+Z desfaz)">Limpar</button>
     </div>
     <div class="grupo">
+      <button id="bFotos" class="destaque" title="Apresentar em sequência as fotos de uma pasta">Apresentar Fotos</button>
+    </div>
+    <div class="grupo">
       <button id="bDesfazer" title="Desfazer (Ctrl+Z)">↶</button>
       <button id="bRefazer" title="Refazer (Ctrl+Y)">↷</button>
     </div>
@@ -27,10 +30,56 @@
       <label class="op" title="Cada mudança aparece no telão na hora"><input type="checkbox" id="aoVivo"> Ao vivo</label>
       <button id="bEnviar" class="destaque" title="Mostrar esta composição na projeção">Enviar para a projeção</button>
     </div>
+    <!-- modo "Apresentar Fotos" -->
+    <div class="grupo fotos-barra" hidden>
+      <button id="fVoltar" title="Volta para a edição da sobreposição (a apresentação continua como estiver)">← Voltar para a composição</button>
+      <span class="op titulo-fotos">Apresentação de fotos</span>
+    </div>
+    <div class="grupo direita fotos-barra" hidden>
+      <label class="op"><input type="radio" name="fop" id="fDesligado" checked> Desligado</label>
+      <label class="op"><input type="radio" name="fop" id="fLigado"> Ligado</label>
+      <button id="fApresentar" class="destaque" title="Liga a apresentação na projeção e começa a passar as fotos">Apresentar na projeção</button>
+    </div>
   </header>
   <main>
     <section id="area"><div id="palcoEditor"></div></section>
     <aside id="painel"></aside>
+    <section id="fotosArea" hidden><div id="fotosGrade"></div><p id="fotosVazio" class="vazio">Escolha uma pasta com fotos (botão "Escolher pasta…" ao lado).</p></section>
+    <aside id="fotosPainel" hidden>
+      <fieldset><legend>Pasta</legend>
+        <div class="botoes"><button id="fPasta">Escolher pasta…</button></div>
+        <p id="fPastaNome" class="dica"></p>
+        <div class="linha"><span>Subpastas</span><input type="checkbox" id="fSubpastas" title="Incluir as fotos das subpastas"></div>
+      </fieldset>
+      <fieldset><legend>Controle</legend>
+        <div class="controles">
+          <button id="fPrimeira" title="Primeira foto (Home)">⏮</button>
+          <button id="fAnterior" title="Foto anterior (←)">◀</button>
+          <button id="fTocar" title="Passar sozinha / parar (Espaço)">⏸</button>
+          <button id="fProxima" title="Próxima foto (→)">▶</button>
+        </div>
+        <p id="fContador" class="contador"></p>
+        <p id="fNome" class="dica nome-foto"></p>
+      </fieldset>
+      <fieldset><legend>Exibição</legend>
+        <div class="linha"><span>Tempo (s)</span><input type="number" id="fTempo" min="2" max="600" title="Segundos de cada foto"></div>
+        <div class="linha"><span>Transição</span><select id="fTransicao">
+          <option value="dissolver">Dissolver</option><option value="deslizar">Deslizar</option>
+          <option value="zoom">Zoom</option><option value="nenhuma">Nenhuma</option></select></div>
+        <div class="linha"><span>Movimento</span><input type="checkbox" id="fMovimento" title="Aproximação lenta durante a foto"></div>
+        <div class="linha"><span>Retrato</span><select id="fRetrato" title="Fotos em pé">
+          <option value="percorrer">Zoom e percorrer</option><option value="desfocado">Inteira, fundo desfocado</option>
+          <option value="preto">Inteira, fundo preto</option></select></div>
+        <div class="linha"><span>Paisagem</span><select id="fPaisagem" title="Fotos deitadas">
+          <option value="inteira">Inteira, fundo desfocado</option><option value="preencher">Preencher a tela</option></select></div>
+        <div class="linha"><span>Ordem</span><select id="fOrdem">
+          <option value="nome">Nome do arquivo</option><option value="data">Data do arquivo</option>
+          <option value="aleatoria">Aleatória</option></select></div>
+        <div class="linha"><span>Repetir</span><input type="checkbox" id="fRepetir" title="Volta para a primeira depois da última"></div>
+      </fieldset>
+      <p class="dica">Clique numa foto para mostrá-la. Teclas: ← → passam, Espaço para/continua.<br>
+        Retrato "Zoom e percorrer": mostra a foto inteira, aproxima e desce até o fim.</p>
+    </aside>
   </main>
   <footer id="status">Clique para selecionar · arraste para mover · cantos para redimensionar · bolinha de cima para girar · duplo clique para editar o texto</footer>
 </div>

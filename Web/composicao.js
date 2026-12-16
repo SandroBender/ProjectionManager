@@ -731,6 +731,78 @@ function soltarArquivos(ev) {
   if (arquivos.length && !host) inserirImagens(arquivos.map(f => URL.createObjectURL(f)));
 }
 
+// ---------- apresentação de fotos (botão "Apresentar Fotos") ----------
+let modoFotos = false, fotos = { lista: [], indice: 0, total: 0, tocando: true, ligado: false, opcoes: {} };
+function alternarFotos(sim) {
+  modoFotos = sim;
+  if (sim && editandoId) sairEdicao();
+  for (const g of document.querySelectorAll('#barra .grupo')) g.hidden = g.classList.contains('fotos-barra') ? !sim : sim;
+  $('#area').hidden = sim; $('#painel').hidden = sim;
+  $('#fotosArea').hidden = !sim; $('#fotosPainel').hidden = !sim;
+  $('#status').textContent = sim ? 'Apresentação de fotos: escolha a pasta, ajuste a exibição e clique em "Apresentar na projeção".' : 'Pronto.';
+  if (sim) enviarHost({ acao: 'fotosAbrir' });
+  else if (palco) { reencaixar(); desenharSelecao(); }
+}
+function montarGradeFotos() {
+  const g = $('#fotosGrade');
+  g.innerHTML = '';
+  fotos.lista.forEach((f, i) => {
+    const d = document.createElement('div');
+    d.className = 'foto-mini'; d.dataset.i = i; d.title = f.nome;
+    const img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async'; img.src = f.url; img.alt = '';
+    const n = document.createElement('span'); n.textContent = (i + 1) + '. ' + f.nome;
+    d.append(img, n);
+    d.onclick = () => enviarHost({ acao: 'fotosIr', indice: i });
+    g.appendChild(d);
+  });
+  $('#fotosVazio').hidden = fotos.lista.length > 0;
+  $('#fotosVazio').textContent = fotos.pasta ? 'Nenhuma foto (JPG, PNG, BMP, GIF ou WEBP) nesta pasta.' : 'Escolha uma pasta com fotos (botão "Escolher pasta…" ao lado).';
+}
+function atualizarFotos() {
+  const o = fotos.opcoes || {};
+  $('#fPastaNome').textContent = fotos.pasta ? fotos.nomePasta + ' · ' + fotos.total + ' foto(s)' : 'Nenhuma pasta escolhida.';
+  $('#fPastaNome').title = fotos.pasta || '';
+  $('#fSubpastas').checked = !!o.subpastas;
+  for (const [id, k] of [['#fTempo', 'tempo'], ['#fTransicao', 'transicao'], ['#fRetrato', 'retrato'], ['#fPaisagem', 'paisagem'], ['#fOrdem', 'ordem']])
+    if (document.activeElement !== $(id) && o[k] != null) $(id).value = o[k];
+  $('#fMovimento').checked = !!o.movimento; $('#fRepetir').checked = !!o.repetir;
+  $('#fContador').textContent = fotos.total ? (fotos.indice + 1) + ' / ' + fotos.total : '';
+  const atual = fotos.lista[fotos.indice];
+  $('#fNome').textContent = atual ? atual.nome : '';
+  $('#fTocar').textContent = fotos.tocando ? '⏸' : '▶';
+  $('#fTocar').title = fotos.tocando ? 'Parar de passar sozinha (Espaço)' : 'Passar sozinha (Espaço)';
+  $('#fLigado').checked = !!fotos.ligado; $('#fDesligado').checked = !fotos.ligado;
+  for (const b of ['#fPrimeira', '#fAnterior', '#fTocar', '#fProxima']) $(b).disabled = !fotos.total;
+  document.querySelectorAll('.foto-mini.atual').forEach(x => x.classList.remove('atual'));
+  const m = document.querySelector(`.foto-mini[data-i="${fotos.indice}"]`);
+  if (m) { m.classList.add('atual'); m.scrollIntoView({ block: 'nearest' }); }
+}
+function receberFotos(m) {
+  if (m.fotos) fotos.lista = m.fotos;
+  Object.assign(fotos, { indice: m.indice, total: m.total, tocando: m.tocando, ligado: m.ligado, opcoes: m.opcoes, pasta: m.pasta, nomePasta: m.nomePasta });
+  if (m.fotos) montarGradeFotos();
+  atualizarFotos();
+}
+function enviarOpcoesFotos() {
+  enviarHost({ acao: 'fotosOpcoes', opcoes: {
+    tempo: Math.max(2, Number($('#fTempo').value) || 6), transicao: $('#fTransicao').value, movimento: $('#fMovimento').checked,
+    retrato: $('#fRetrato').value, paisagem: $('#fPaisagem').value, ordem: $('#fOrdem').value,
+    repetir: $('#fRepetir').checked, subpastas: $('#fSubpastas').checked } });
+}
+function iniciarFotos() {
+  $('#bFotos').onclick = () => alternarFotos(true);
+  $('#fVoltar').onclick = () => alternarFotos(false);
+  $('#fPasta').onclick = () => enviarHost({ acao: 'fotosPasta' });
+  $('#fPrimeira').onclick = () => enviarHost({ acao: 'fotosIr', indice: 0 });
+  $('#fAnterior').onclick = () => enviarHost({ acao: 'fotosPassar', passo: -1 });
+  $('#fProxima').onclick = () => enviarHost({ acao: 'fotosPassar', passo: 1 });
+  $('#fTocar').onclick = () => enviarHost({ acao: 'fotosTocar', tocar: !fotos.tocando });
+  $('#fApresentar').onclick = () => { enviarHost({ acao: 'fotosTocar', tocar: true }); enviarHost({ acao: 'fotosLigar', ligado: true }); };
+  for (const r of ['#fLigado', '#fDesligado']) $(r).onchange = () => enviarHost({ acao: 'fotosLigar', ligado: $('#fLigado').checked });
+  for (const id of ['#fTransicao', '#fRetrato', '#fPaisagem', '#fOrdem', '#fMovimento', '#fRepetir', '#fSubpastas', '#fTempo'])
+    $(id).addEventListener('change', enviarOpcoesFotos);
+}
+
 // ---------- mensagens do programa ----------
 function receberHost(m) {
   if (typeof m === 'string') { try { m = JSON.parse(m); } catch (x) { return; } }
@@ -758,6 +830,8 @@ function receberHost(m) {
     $('#status').textContent = 'Aniversariantes: ' + e.itens.length + ' encontrado(s).';
   } else if (m.tipo === 'ligado') {
     $('#opLigado').checked = !!m.ligado; $('#opDesligado').checked = !m.ligado;
+  } else if (m.tipo === 'fotos') {
+    receberFotos(m);
   } else if (m.tipo === 'erro') {
     alert(m.mensagem);
   }
@@ -812,7 +886,17 @@ function iniciarEditor() {
   $('#aoVivo').onchange = aoVivoAgora;
   for (const r of ['#opLigado', '#opDesligado']) $(r).onchange = () => enviarHost({ acao: 'operacao', ligado: $('#opLigado').checked, docJson: JSON.stringify(doc) });
 
+  iniciarFotos();
   document.addEventListener('keydown', ev => {
+    if (modoFotos) { // atalhos da apresentação de fotos
+      const ae = document.activeElement;
+      if (/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName) && ae.type !== 'checkbox') return;
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); enviarHost({ acao: 'fotosPassar', passo: 1 }); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); enviarHost({ acao: 'fotosPassar', passo: -1 }); }
+      else if (ev.key === ' ') { ev.preventDefault(); enviarHost({ acao: 'fotosTocar', tocar: !fotos.tocando }); }
+      else if (ev.key === 'Home') { ev.preventDefault(); enviarHost({ acao: 'fotosIr', indice: 0 }); }
+      return;
+    }
     if (ev.key === 'Escape') { if (editandoId) sairEdicao(); else selecionar(null); return; }
     const ae = document.activeElement;
     const emCampo = editandoId || /^(SELECT|TEXTAREA)$/.test(ae.tagName) ||

@@ -15,6 +15,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor
 #medidaHarpa { position: absolute; left: 4%; top: 0; visibility: hidden; }
 #harpa.topo { align-items: flex-start; padding-top: 3%; box-sizing: border-box; } /* posição "Topo": a estrofe começa no alto */
 
+/* apresentação de fotos: duas "lâminas" que se revezam (a nova entra por cima da anterior) */
+#fotos { background: #000; overflow: hidden; }
+.lamina { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.lamina .desfoque { position: absolute; inset: -8%; background: center / cover no-repeat; filter: blur(40px) brightness(.55); }
+.lamina img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; will-change: transform; }
+
 /* avisos da prévia (vídeo/internet), no lugar do que não é mostrado na miniatura */
 #aviso { position: absolute; left: 4%; right: 4%; bottom: 6%; padding: .4em .8em; border-radius: 8px; display: none;
   background: rgba(17,17,17,.88); color: #ffd54a; font: bold 15px "Segoe UI", Arial, sans-serif; text-align: center; }

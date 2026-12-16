@@ -214,6 +214,7 @@ Public Module Projecao
         If PaginaInternetAtiva() Then Aviso = "INTERNET EM EXIBIÇÃO"
         E("harpa") = If(Harpa AndAlso Not String.IsNullOrEmpty(TextoHarpa), New Dictionary(Of String, Object) From {{"texto", TextoHarpa}, {"fonte", ZoomHarpa}, {"posicao", If(My.Settings.HarpaPosicaoTexto = "Topo", "topo", "centro")}}, Nothing)
         E("biblia") = If(Biblia, DadosBiblia(), Nothing)
+        E("fotos") = DadosFotos()
         E("aviso") = Aviso
         Return Json.Serialize(E)
     End Function
@@ -265,6 +266,11 @@ Public Module Projecao
 
     Public Sub MostrarNasTelas()
         ExecutarNasTelas("aplicar(" & EstadoProjecao() & ");")
+    End Sub
+
+    'Apresentação de fotos: só a troca de foto (sem redesenhar as outras camadas)
+    Public Sub MostrarFotosNasTelas(DadosJson As String)
+        ExecutarNasTelas("fotos(" & DadosJson & ");")
     End Sub
 
     Public Sub LimparTelas()
