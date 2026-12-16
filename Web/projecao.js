@@ -77,6 +77,7 @@ video.addEventListener('error', () => {
 // f: {url, proxima, seq, direcao, tempo (s), tocando, transicao: dissolver|deslizar|zoom|nenhuma, movimento,
 //     retrato: percorrer|desfocado|preto, paisagem: inteira|preencher}
 const TRANSICAO = 1000; // ms
+const ZOOM_RETRATO = 1.3; // aproximação máxima das fotos em retrato ("Zoom e percorrer")
 let fotoSeq = null, fotoLamina = null, fotoAnims = [], fotoPausada = false, fotoPedido = 0;
 const preCarga = new Image();
 function pararAnims(lista) { for (const a of lista) try { a.cancel(); } catch (x) {} }
@@ -113,10 +114,14 @@ function montarLamina(f, img) {
   const dur = f.tempo * 1000 + TRANSICAO;
   let quadros;
   if (retrato && modo === 'percorrer' && h * (W / w) > H * 1.02) {
-    // mostra inteira, aproxima até ocupar a largura e desce até a base
-    const ini = enquadrar(w, h, W, H, 'inteira'), topo = enquadrar(w, h, W, H, 'largura', 0), base = enquadrar(w, h, W, H, 'largura', 1);
-    quadros = [{ transform: tf(ini), offset: 0 }, { transform: tf(ini), offset: 0.12 }, { transform: tf(topo), offset: 0.3 },
-               { transform: tf(base), offset: 0.82 }, { transform: tf(base), offset: 1 }];
+    // mostra inteira, aproxima um pouco (no máximo 30%, pode sobrar borda) e desce devagar até a base,
+    // usando o tempo todo da foto (o programa já dá mais tempo às fotos em retrato)
+    const ini = enquadrar(w, h, W, H, 'inteira');
+    const s = ini.s * Math.min(ZOOM_RETRATO, (W / w) / ini.s), x = (W - w * s) / 2;
+    const topo = { s: s, x: x, y: 0 }, base = { s: s, x: x, y: H - h * s };
+    const suave = 'ease-in-out';
+    quadros = [{ transform: tf(ini), offset: 0, easing: suave }, { transform: tf(ini), offset: 0.06, easing: suave },
+               { transform: tf(topo), offset: 0.4, easing: suave }, { transform: tf(base), offset: 0.94 }, { transform: tf(base), offset: 1 }];
   } else {
     const p = enquadrar(w, h, W, H, modo === 'preencher' ? 'cobrir' : 'inteira');
     quadros = f.movimento ? [{ transform: tf(p) }, { transform: tf(aproximar(p, w, h, W, H, 1.08)) }] : [{ transform: tf(p) }, { transform: tf(p) }];
@@ -157,7 +162,7 @@ async function aplicarFotos(f) {
   box.appendChild(m.lam);
   const anterior = fotoLamina, animsAnteriores = fotoAnims;
   const entrada = animarEntrada(m.lam, f);
-  const mov = img.animate(m.quadros, { duration: m.dur, easing: 'ease-in-out', fill: 'forwards' });
+  const mov = img.animate(m.quadros, { duration: m.dur, easing: m.quadros.length > 2 ? 'linear' : 'ease-in-out', fill: 'forwards' });
   fotoLamina = m.lam;
   fotoAnims = [mov];
   if (!f.tocando || fotoPausada) { mov.pause(); fotoPausada = !f.tocando || fotoPausada; }

@@ -48,6 +48,38 @@ Public Module Fotos
         Return Math.Max(2, Math.Min(600, CInt(Val(Opcao("tempo")))))
     End Function
 
+    '---- fotos em retrato: ficam mais tempo no modo "Zoom e percorrer" (o movimento fica mais lento) ----
+    Public Const FatorTempoRetrato As Double = 1.5
+    Private ReadOnly Retratos As New Dictionary(Of String, Boolean)(StringComparer.OrdinalIgnoreCase)
+
+    'Lê só o cabeçalho da imagem (rápido), considerando a rotação gravada pela câmera (EXIF)
+    Private Function EhRetrato(Caminho As String) As Boolean
+        Dim R As Boolean
+        If Retratos.TryGetValue(Caminho, R) Then Return R
+        Try
+            Using Fluxo As New FileStream(Caminho, FileMode.Open, FileAccess.Read, FileShare.ReadWrite),
+                  Img As Image = Image.FromStream(Fluxo, False, False)
+                Dim W As Integer = Img.Width, H As Integer = Img.Height
+                If Img.PropertyIdList.Contains(&H112) Then
+                    Dim Giro As Integer = Img.GetPropertyItem(&H112).Value(0)
+                    If Giro >= 5 AndAlso Giro <= 8 Then Dim T As Integer = W : W = H : H = T
+                End If
+                R = H > W * 1.05
+            End Using
+        Catch
+            R = False
+        End Try
+        Retratos(Caminho) = R
+        Return R
+    End Function
+
+    'Segundos da foto (retrato no modo "Zoom e percorrer" fica mais tempo)
+    Private Function TempoDaFoto(I As Integer) As Double
+        Dim T As Double = TempoSegundos()
+        If I >= 0 AndAlso I < Lista.Count AndAlso Opcao("retrato").ToString() = "percorrer" AndAlso EhRetrato(Lista(I)) Then T *= FatorTempoRetrato
+        Return T
+    End Function
+
     'Grava as opções vindas do editor. Recarrega a lista se a ordem ou as subpastas mudaram.
     Public Sub DefinirOpcoes(Novas As Dictionary(Of String, Object))
         Dim Antes As String = Opcao("ordem").ToString() & "|" & Opcao("subpastas").ToString()
@@ -156,7 +188,7 @@ Public Module Fotos
 
     Private Sub ReiniciarRelogio()
         Relogio.Stop()
-        Relogio.Interval = TempoSegundos() * 1000
+        Relogio.Interval = CInt(TempoDaFoto(Indice) * 1000)
         If FotosOn AndAlso Tocando AndAlso Lista.Count > 1 Then Relogio.Start()
     End Sub
 
@@ -172,6 +204,7 @@ Public Module Fotos
         Indice = (Indice + 1) Mod Lista.Count
         Direcao = 1
         Seq += 1
+        ReiniciarRelogio() 'o tempo da nova foto (retrato fica mais)
         EnviarFotos(True)
     End Sub
 
@@ -183,7 +216,7 @@ Public Module Fotos
         Dim Proxima As String = If(Lista.Count > 1, UrlArquivo(Lista((Indice + 1) Mod Lista.Count)), "")
         Return New Dictionary(Of String, Object) From {
             {"url", UrlArquivo(Lista(Indice))}, {"proxima", Proxima}, {"seq", Seq}, {"direcao", Direcao},
-            {"tempo", TempoSegundos()}, {"tocando", Tocando},
+            {"tempo", TempoDaFoto(Indice)}, {"tocando", Tocando},
             {"transicao", Opcao("transicao")}, {"movimento", Opcao("movimento")},
             {"retrato", Opcao("retrato")}, {"paisagem", Opcao("paisagem")}}
     End Function
