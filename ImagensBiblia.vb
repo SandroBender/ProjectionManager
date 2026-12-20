@@ -3,7 +3,7 @@ Imports System.Text.RegularExpressions
 
 'Biblioteca de imagens dos versículos: <pasta do sistema>\ProjectionManager\IMAGENS\Biblia
 '
-'  Biblia\<Livro>\3.jpg            capítulo 3 inteiro
+'  Biblia\<Livro>\3.jpg            capítulo 3 inteiro (só vale se o capítulo não tiver imagens por versículo)
 '  Biblia\<Livro>\6-8.jpg          capítulos 6 a 8
 '  Biblia\<Livro>\3_16.jpg         versículo 3:16
 '  Biblia\<Livro>\3_1-8.jpg        versículos 3:1 a 3:8
@@ -15,6 +15,9 @@ Imports System.Text.RegularExpressions
 '  Biblia\Assuntos\pastor.jpg      usada quando o assunto do versículo contém a palavra "pastor"
 '                                  (várias: "pastor_1.jpg", "pastor_2.jpg")
 '  Biblia\padrao.jpg               usada quando nada mais servir (várias: "padrao_1.jpg", "padrao_2.jpg")
+'
+'  Se o capítulo tem imagens por versículo, os versículos sem imagem própria ficam sem imagem
+'  (não usam a do versículo anterior, a do capítulo, do assunto, do livro nem a padrão).
 Public Module ImagensBiblia
 
     Public Class ImagemVersiculo
@@ -59,7 +62,6 @@ Public Module ImagensBiblia
     Private ReadOnly ExtensoesImagem As New HashSet(Of String)({".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp"}, StringComparer.OrdinalIgnoreCase)
     Private ReadOnly RegexNome As New Regex("^(?<c1>\d+)(?:_(?<v1>\d+))?(?:-(?:(?<c2>\d+)_)?(?<e>\d+))?(?:_(?<n>\d+))?(?:\s+(?<t>.*))?$")
     Private ReadOnly RegexNumeroFinal As New Regex("[_\s]+\d+$") '"pastor_2" -> "pastor"
-    Private Const DistanciaMaxima As Integer = 10 'versículos: imagem "vizinha" no mesmo capítulo
 
     Private PorLivro As New Dictionary(Of String, List(Of EntradaImagem))(StringComparer.OrdinalIgnoreCase)
     Private ImagensDoLivro As New Dictionary(Of String, List(Of String))(StringComparer.OrdinalIgnoreCase)
@@ -139,13 +141,10 @@ Public Module ImagensBiblia
         If PorLivro.TryGetValue(Livro, Lista) Then
             '1) versículo/trecho que contém o versículo (o menor trecho vence)
             Dim E = Lista.Where(Function(x) x.PorVersiculo AndAlso x.Inicio <= Pos AndAlso Pos <= x.Fim).OrderBy(Function(x) x.Fim - x.Inicio).FirstOrDefault()
-            '2) capítulo(s) que contêm o versículo
+            '2) o capítulo tem imagens por versículo, mas não para este: fica sem imagem
+            If E Is Nothing AndAlso Lista.Any(Function(x) x.PorVersiculo AndAlso x.CapIni <= Cap AndAlso Cap <= x.CapFim) Then Return Nothing
+            '3) capítulo(s) que contêm o versículo
             If E Is Nothing Then E = Lista.Where(Function(x) Not x.PorVersiculo AndAlso x.CapIni <= Cap AndAlso Cap <= x.CapFim).OrderBy(Function(x) x.CapFim - x.CapIni).FirstOrDefault()
-            '3) trecho vizinho no mesmo capítulo (a cena costuma ser a mesma)
-            If E Is Nothing Then
-                E = Lista.Where(Function(x) x.PorVersiculo AndAlso x.CapIni = Cap AndAlso x.CapFim = Cap AndAlso Distancia(x, Ver) <= DistanciaMaxima).
-                          OrderBy(Function(x) Distancia(x, Ver)).FirstOrDefault()
-            End If
             If E IsNot Nothing Then
                 'todas as imagens da mesma passagem, pela numeração e depois pelo nome
                 Dim Grupo = Lista.Where(Function(x) x.Passagem = E.Passagem).OrderBy(Function(x) x.Numero).ThenBy(Function(x) ChaveOrdem(x.Caminho)).ToList()
@@ -168,12 +167,6 @@ Public Module ImagensBiblia
 
     Private Function Novo(Caminhos As List(Of String), Descricao As String) As ImagemVersiculo
         Return New ImagemVersiculo With {.Caminhos = Caminhos.ToList(), .Descricao = Descricao & If(Caminhos.Count > 1, " - " & Caminhos.Count & " imagens", "")}
-    End Function
-
-    Private Function Distancia(E As EntradaImagem, Ver As Integer) As Integer
-        If Ver < E.VerIni Then Return E.VerIni - Ver
-        If Ver > E.VerFim Then Return Ver - E.VerFim
-        Return 0
     End Function
 
     Private Function Descrever(Grupo As List(Of EntradaImagem), Livro As String, E As EntradaImagem) As ImagemVersiculo
